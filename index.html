@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Stellar Academy — Aerospace Certification</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060810;--s:rgba(255,255,255,.04);--b:rgba(255,255,255,.07);--t:#e8edf5;--m:rgba(232,237,245,.4);--c1:#00e5ff;--c2:#ff4d6d;--c3:#7c3aed;--c4:#10b981;--c5:#f59e0b;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--t);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;}
+#cvs{position:fixed;inset:0;z-index:0;pointer-events:none;}
+#app{position:relative;z-index:1;}
+.view{display:none;min-height:100vh;}
+.view.active{display:flex;flex-direction:column;}
+nav{position:sticky;top:0;z-index:100;background:rgba(6,8,16,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--b);padding:0 16px;height:56px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.nl{display:flex;align-items:center;gap:10px;cursor:pointer;font-family:'Syne',sans-serif;font-weight:800;font-size:.95rem;letter-spacing:.05em;text-transform:uppercase;color:var(--t);}
+.li{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--c1),var(--c3));display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.nl span{color:var(--c1);}
+.nr{display:flex;align-items:center;gap:8px;}
+.xpp{font-family:'DM Mono',monospace;font-size:.62rem;background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.2);color:var(--c1);padding:3px 9px;border-radius:20px;}
+.lvb{font-family:'DM Mono',monospace;font-size:.58rem;background:var(--s);border:1px solid var(--b);padding:3px 9px;border-radius:20px;color:var(--m);}
+.nb{background:none;border:1px solid var(--b);color:var(--m);font-family:'DM Sans',sans-serif;font-size:.7rem;padding:5px 11px;border-radius:7px;cursor:pointer;transition:all .2s;}
+.nb:hover{border-color:var(--c1);color:var(--c1);}
+/* HOME */
+#home{align-items:center;justify-content:center;padding:40px 16px;}
+.hh{max-width:640px;width:100%;display:flex;flex-direction:column;gap:22px;}
+.tg{display:inline-flex;align-items:center;gap:7px;font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;background:rgba(0,229,255,.06);border:1px solid rgba(0,229,255,.15);color:var(--c1);padding:5px 11px;border-radius:20px;}
+.pu{width:6px;height:6px;border-radius:50%;background:var(--c1);animation:pu 2s infinite;}
+@keyframes pu{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(.6);}}
+h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2.2rem,7vw,4.8rem);line-height:.92;letter-spacing:-.02em;text-transform:uppercase;}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--c1),#7c3aed);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hs{color:var(--m);font-size:.92rem;line-height:1.7;font-weight:300;}
+.cr{display:flex;gap:10px;flex-wrap:wrap;}
+.bp{padding:12px 26px;border-radius:10px;border:none;cursor:pointer;background:linear-gradient(135deg,var(--c1),#0099bb);color:#060810;font-family:'Syne',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;transition:all .25s;box-shadow:0 0 28px rgba(0,229,255,.18);}
+.bp:hover{transform:translateY(-2px);box-shadow:0 6px 28px rgba(0,229,255,.3);}
+.bg2{padding:12px 26px;border-radius:10px;cursor:pointer;background:var(--s);border:1px solid var(--b);color:var(--t);font-family:'Syne',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;transition:all .25s;}
+.bg2:hover{border-color:var(--c1);color:var(--c1);}
+.sr{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding-top:24px;border-top:1px solid var(--b);}
+.si{display:flex;flex-direction:column;gap:3px;}
+.sn{font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;}
+.sl{font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:.1em;color:var(--m);text-transform:uppercase;}
+/* CAREERS */
+#careers{padding:0;align-items:stretch;}
+.cin{max-width:1160px;width:100%;margin:0 auto;padding:32px 16px;display:flex;flex-direction:column;gap:24px;}
+.st{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(1.5rem,5vw,2.4rem);letter-spacing:-.02em;text-transform:uppercase;}
+.ss{color:var(--m);font-size:.85rem;font-weight:300;margin-top:4px;}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;}
+.cc{background:var(--s);border:1px solid var(--b);border-radius:13px;padding:18px;cursor:pointer;transition:all .22s;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;}
+.cc::before{content:'';position:absolute;inset:0;opacity:0;transition:.3s;background:radial-gradient(circle at 50% 0%,rgba(0,229,255,.06),transparent 70%);}
+.cc:hover{border-color:rgba(0,229,255,.28);transform:translateY(-2px);}
+.cc:hover::before{opacity:1;}
+.cci{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;}
+.ccat{font-family:'DM Mono',monospace;font-size:.54rem;letter-spacing:.14em;color:var(--m);text-transform:uppercase;}
+.ccn{font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;line-height:1.2;}
+.ccd{color:var(--m);font-size:.76rem;line-height:1.55;font-weight:300;flex-grow:1;}
+.ccf{display:flex;justify-content:space-between;align-items:center;padding-top:9px;border-top:1px solid var(--b);}
+.ccq{font-family:'DM Mono',monospace;font-size:.56rem;color:var(--m);}
+.cca{width:26px;height:26px;border-radius:6px;border:1px solid var(--b);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--m);transition:all .2s;}
+.cc:hover .cca{background:var(--c1);color:#060810;border-color:var(--c1);}
+.ccb{font-family:'DM Mono',monospace;font-size:.53rem;color:var(--c4);}
+/* QUIZ */
+#quiz{align-items:stretch;}
+.qi{max-width:800px;width:100%;margin:0 auto;padding:24px 16px;display:flex;flex-direction:column;gap:18px;flex:1;}
+.qt{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.qci{display:flex;align-items:center;gap:10px;}
+.qic{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.qn{font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;}
+.qc{font-family:'DM Mono',monospace;font-size:.6rem;color:var(--m);}
+.qsb{display:flex;gap:8px;}
+.sc{background:var(--s);border:1px solid var(--b);border-radius:8px;padding:6px 12px;text-align:center;}
+.scl{font-family:'DM Mono',monospace;font-size:.46rem;color:var(--m);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:1px;}
+.scv{font-family:'Syne',sans-serif;font-weight:800;font-size:1.05rem;color:var(--c1);}
+.pw{height:3px;background:var(--b);border-radius:4px;overflow:hidden;}
+.pb{height:100%;background:linear-gradient(90deg,var(--c1),var(--c3));border-radius:4px;transition:width .4s cubic-bezier(.4,0,.2,1);}
+.qk{background:var(--s);border:1px solid var(--b);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:20px;flex:1;}
+.qcat{font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:.14em;color:var(--m);text-transform:uppercase;}
+.qt2{font-family:'Syne',sans-serif;font-weight:700;font-size:clamp(.95rem,3vw,1.35rem);line-height:1.35;color:var(--t);}
+.qo{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+@media(max-width:500px){.qo{grid-template-columns:1fr;}}
+.ob{background:rgba(255,255,255,.03);border:1px solid var(--b);border-radius:10px;padding:13px 15px;text-align:left;cursor:pointer;transition:all .17s;font-family:'DM Sans',sans-serif;font-size:.83rem;font-weight:400;color:var(--t);display:flex;align-items:center;gap:8px;}
+.ob:hover:not(:disabled){border-color:rgba(0,229,255,.38);background:rgba(0,229,255,.05);}
+.ol{width:22px;height:22px;border-radius:5px;flex-shrink:0;background:rgba(255,255,255,.05);border:1px solid var(--b);display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:.6rem;color:var(--m);transition:all .17s;}
+.ob:hover:not(:disabled) .ol{background:var(--c1);color:#060810;border-color:var(--c1);}
+.ob.correct{border-color:var(--c4)!important;background:rgba(16,185,129,.1)!important;}
+.ob.correct .ol{background:var(--c4);color:#060810;border-color:var(--c4);}
+.ob.wrong{border-color:var(--c2)!important;background:rgba(255,77,109,.08)!important;}
+.ob.wrong .ol{background:var(--c2);color:#fff;border-color:var(--c2);}
+.ob:disabled{cursor:default;}
+.fb{display:none;padding:11px 14px;border-radius:8px;font-size:.78rem;line-height:1.5;font-weight:300;animation:fu .3s ease;}
+.fb.cfb{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25);color:#6ee7b7;}
+.fb.wfb{background:rgba(255,77,109,.08);border:1px solid rgba(255,77,109,.2);color:#fca5a5;}
+.fb.show{display:block;}
+@keyframes fu{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);}}
+.stk{position:fixed;top:68px;right:14px;z-index:999;background:#f59e0b;color:#060810;font-family:'Syne',sans-serif;font-weight:800;font-size:.8rem;padding:8px 16px;border-radius:10px;transform:translateX(120%);transition:transform .3s cubic-bezier(.34,1.56,.64,1);}
+.stk.show{transform:translateX(0);}
+/* RESULTS */
+#results{align-items:center;justify-content:center;padding:36px 16px;}
+.rc{max-width:490px;width:100%;background:var(--s);border:1px solid var(--b);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:22px;}
+.rt{display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center;}
+.ri{font-size:42px;}
+.rtit{font-family:'Syne',sans-serif;font-weight:800;font-size:1.6rem;letter-spacing:-.02em;text-transform:uppercase;}
+.rcar{font-family:'DM Mono',monospace;font-size:.6rem;color:var(--m);letter-spacing:.12em;text-transform:uppercase;}
+.rs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;}
+.rsi{background:rgba(255,255,255,.03);border:1px solid var(--b);border-radius:9px;padding:13px;text-align:center;}
+.rsv{font-family:'Syne',sans-serif;font-weight:800;font-size:1.4rem;}
+.rsl{font-family:'DM Mono',monospace;font-size:.5rem;color:var(--m);text-transform:uppercase;letter-spacing:.08em;margin-top:2px;}
+.rv{padding:12px 16px;border-radius:9px;font-size:.8rem;line-height:1.6;font-weight:300;font-style:italic;color:var(--m);border:1px solid var(--b);background:rgba(255,255,255,.02);}
+.rbd{display:flex;flex-wrap:wrap;gap:6px;}
+.eb{display:flex;align-items:center;gap:4px;padding:4px 10px;border-radius:6px;font-size:.65rem;font-family:'DM Mono',monospace;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);color:#f59e0b;}
+.rb{display:flex;flex-direction:column;gap:8px;}
+/* PROFILE */
+#profile{align-items:center;justify-content:flex-start;padding:32px 16px;}
+.pi{max-width:860px;width:100%;display:flex;flex-direction:column;gap:20px;}
+.pc{background:var(--s);border:1px solid var(--b);border-radius:16px;padding:22px;}
+.ph{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+.pav{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--c1),var(--c3));display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;}
+.pin{flex:1;min-width:160px;}
+.pna{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;}
+.plv{font-family:'DM Mono',monospace;font-size:.6rem;color:var(--c1);letter-spacing:.1em;text-transform:uppercase;}
+.xb{margin-top:6px;}
+.xbt{height:4px;background:var(--b);border-radius:4px;overflow:hidden;margin-top:3px;}
+.xbf{height:100%;background:linear-gradient(90deg,var(--c1),var(--c3));border-radius:4px;transition:width .6s ease;}
+.xl{font-family:'DM Mono',monospace;font-size:.53rem;color:var(--m);}
+.ht{width:100%;border-collapse:collapse;}
+.ht th{font-family:'DM Mono',monospace;font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:var(--m);text-align:left;padding:6px 0;border-bottom:1px solid var(--b);}
+.ht td{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.03);font-size:.78rem;}
+.ht td:last-child{text-align:right;font-family:'DM Mono',monospace;font-size:.65rem;}
+.sg{color:var(--c4);}.sa{color:var(--c5);}.sr2{color:var(--c2);}
+.bg{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:9px;}
+.bi{background:var(--s);border:1px solid var(--b);border-radius:11px;padding:13px;display:flex;flex-direction:column;gap:6px;}
+.bi.ei{border-color:rgba(245,158,11,.25);background:rgba(245,158,11,.04);}
+.bem{font-size:20px;}.bn{font-family:'DM Mono',monospace;font-size:.57rem;font-weight:500;color:var(--m);text-transform:uppercase;letter-spacing:.08em;}
+.bi.ei .bn{color:var(--c5);}
+.bd{font-size:.65rem;color:rgba(255,255,255,.22);line-height:1.4;}
+.view{animation:vi .26s ease;}
+@keyframes vi{from{opacity:0;transform:translateY(9px);}to{opacity:1;transform:translateY(0);}}
+@media(max-width:560px){.sr{grid-template-columns:1fr 1fr;}.qt{flex-direction:column;align-items:flex-start;}.rs{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+<canvas id="cvs"></canvas>
+<div id="app">
+<nav>
+  <div class="nl" onclick="show('home')">
+    <div class="li">🛸</div>
+    STELLAR <span>&nbsp;ACADEMY</span>
+  </div>
+  <div class="nr">
+    <div class="xpp">⚡ <span id="nxp">0</span> XP</div>
+    <div class="lvb" id="nlv">LVL 1</div>
+    <button class="nb" onclick="show('careers')">Carriere</button>
+    <button class="nb" onclick="show('profile')">Profilo</button>
+  </div>
+</nav>
+<div class="view active" id="home">
+  <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:40px 16px;">
+    <div class="hh">
+      <div class="tg"><div class="pu"></div>Sistema di Reclutamento 2026 Attivo</div>
+      <h1>Progetta il tuo<br><em>Destino</em><br>Spaziale.</h1>
+      <p class="hs">Stellar Academy simula i test attitudinali reali delle principali agenzie spaziali mondiali. Oltre 1200 domande tecniche reali, 20 carriere aerospace, un sistema di certificazione completo con badge e livelli.</p>
+      <div class="cr">
+        <button class="bp" onclick="show('careers')">Inizia Certificazione</button>
+        <button class="bg2" onclick="show('profile')">Il Mio Profilo</button>
+      </div>
+      <div class="sr">
+        <div class="si"><div class="sn">1200+</div><div class="sl">Domande reali</div></div>
+        <div class="si"><div class="sn">20</div><div class="sl">Carriere</div></div>
+        <div class="si"><div class="sn">24</div><div class="sl">Badge</div></div>
+        <div class="si"><div class="sn">NASA</div><div class="sl">Standard</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="view" id="careers">
+  <div class="cin">
+    <div><div class="st">Scegli la tua <span style="color:var(--c1)">Specializzazione</span></div>
+    <div class="ss">20 carriere reali. 40 domande a sessione, difficoltà crescente da base a esperto NASA/ESA.</div></div>
+    <div class="cg" id="cgrid"></div>
+  </div>
+</div>
+<div class="view" id="quiz">
+  <div class="qi">
+    <div class="qt">
+      <div class="qci">
+        <div class="qic" id="qic"></div>
+        <div><div class="qn" id="qn"></div><div class="qc" id="qc">Domanda 1/40</div></div>
+      </div>
+      <div class="qsb">
+        <div class="sc"><span class="scl">Corrette</span><span class="scv" id="qcor">0</span></div>
+        <div class="sc"><span class="scl">Streak</span><span class="scv" id="qstr">🔥0</span></div>
+        <div class="sc"><span class="scl">Affinità</span><span class="scv" id="qpct">0%</span></div>
+      </div>
+    </div>
+    <div class="pw"><div class="pb" id="qpb" style="width:0%"></div></div>
+    <div class="qk">
+      <div class="qcat" id="qcat"></div>
+      <div class="qt2" id="qt2"></div>
+      <div class="qo" id="qo"></div>
+      <div class="fb" id="qfb"></div>
+    </div>
+  </div>
+</div>
+<div class="view" id="results">
+  <div class="rc">
+    <div class="rt"><div class="ri" id="ri">🏆</div><div class="rtit" id="rtit">MISSIONE COMPLETATA</div><div class="rcar" id="rcar"></div></div>
+    <div class="rs">
+      <div class="rsi"><div class="rsv" id="rpct" style="color:var(--c1)">0%</div><div class="rsl">Idoneità</div></div>
+      <div class="rsi"><div class="rsv" id="rcor">0/40</div><div class="rsl">Corrette</div></div>
+      <div class="rsi"><div class="rsv" id="rxp" style="color:var(--c5)">+0</div><div class="rsl">XP</div></div>
+    </div>
+    <div class="rv" id="rv"></div>
+    <div id="rnb" style="display:none;flex-direction:column;gap:6px;">
+      <div style="font-family:'DM Mono',monospace;font-size:.56rem;color:var(--m);text-transform:uppercase;letter-spacing:.1em;">🏅 Badge sbloccati</div>
+      <div class="rbd" id="rbl"></div>
+    </div>
+    <div class="rb">
+      <button class="bp" onclick="show('careers')">Prova un'altra carriera</button>
+      <button class="bg2" onclick="retryQuiz()">Riprova questa carriera</button>
+      <button class="bg2" onclick="show('profile')" style="opacity:.6;font-size:.76rem;">Vedi profilo</button>
+    </div>
+  </div>
+</div>
+<div class="view" id="profile">
+  <div class="pi">
+    <div class="pc">
+      <div class="ph">
+        <div class="pav">👨‍🚀</div>
+        <div class="pin">
+          <div class="pna">Cadet Aerospace</div>
+          <div class="plv" id="plv">LIVELLO 1 — TRAINEE</div>
+          <div class="xb"><div class="xl">XP: <span id="pxp">0</span> / <span id="pxpn">500</span></div>
+          <div class="xbt"><div class="xbf" id="pxpb" style="width:0%"></div></div></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:5px;align-items:flex-end;">
+          <div class="xpp">⚡<span id="pxpt">0</span> XP</div>
+          <div style="font-family:'DM Mono',monospace;font-size:.56rem;color:var(--m);">Quiz: <span id="pdone">0</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="pc">
+      <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:.92rem;margin-bottom:12px;">📋 Storico Sessioni</div>
+      <table class="ht"><thead><tr><th>Carriera</th><th>Score</th><th>XP</th><th>Data</th></tr></thead>
+      <tbody id="htb"><tr><td colspan="4" style="color:var(--m);font-size:.76rem;padding:16px 0;">Nessuna sessione ancora. Inizia una certificazione!</td></tr></tbody></table>
+    </div>
+    <div class="pc">
+      <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:.92rem;margin-bottom:12px;">🏅 Badge Collection</div>
+      <div class="bg" id="bgrd"></div>
+    </div>
+  </div>
+</div>
+</div>
+<div class="stk" id="stk">🔥 STREAK!</div>
+<script>
+/* ===== CARRIERE ===== */
+const CAREERS=[
+{id:'aero',name:'Ingegnere Aerospaziale',icon:'✈️',color:'#00e5ff',cat:'Engineering',desc:'Progetta, sviluppa e testa velivoli, satelliti e razzi. Il cuore tecnico di ogni missione spaziale.'},
+{id:'gnc',name:'Ingegnere GNC',icon:'🧭',color:'#7c3aed',cat:'Navigation & Control',desc:'Progetta gli algoritmi che guidano sonde e razzi con precisione millimetrica attraverso lo spazio.'},
+{id:'tlc',name:'Ingegnere Telecomunicazioni Spaziali',icon:'📡',color:'#06b6d4',cat:'Telecom',desc:'Permette ai dati di viaggiare per milioni di km tra Terra e sonde spaziali attraverso il vuoto.'},
+{id:'rob',name:'Ingegnere Robotico Spaziale',icon:'🤖',color:'#8b5cf6',cat:'Robotics',desc:'Progetta rover, bracci meccanici e robot per esplorare pianeti e operare sulla ISS.'},
+{id:'mat',name:'Ingegnere dei Materiali Spaziali',icon:'⚗️',color:'#ec4899',cat:'Materials',desc:'Sviluppa leghe e compositi capaci di resistere a temperature estreme e radiazioni cosmiche.'},
+{id:'astfis',name:'Astrofisico',icon:'🌌',color:'#6366f1',cat:'Astrophysics',desc:'Studia le leggi dell\'universo: dai buchi neri alla materia oscura, dalle stelle ai quasar.'},
+{id:'astbio',name:'Astrobiologo',icon:'🧬',color:'#10b981',cat:'Life Sciences',desc:'Ricerca tracce di vita su altri pianeti e lune, studio degli estremofi li come analogie cosmiche.'},
+{id:'geo',name:'Geologo Planetario',icon:'🪨',color:'#f97316',cat:'Geology',desc:'Analizza la composizione di rocce e suoli di corpi celesti come Marte, Luna e asteroidi.'},
+{id:'met',name:'Meteorologo Spaziale',icon:'☀️',color:'#f59e0b',cat:'Space Weather',desc:'Studia l\'attività solare e vento solare per prevenire danni a satelliti e reti elettriche terrestri.'},
+{id:'ppp',name:'Specialista Protezione Planetaria',icon:'🛡️',color:'#22c55e',cat:'Planetary Protection',desc:'Si assicura che le missioni non contaminino altri pianeti con microbi terrestri, e viceversa.'},
+{id:'med',name:'Medico Spaziale (Flight Surgeon)',icon:'🩺',color:'#f43f5e',cat:'Medicine',desc:'Gestisce la salute degli astronauti prima, durante e dopo la missione in microgravità.'},
+{id:'psi',name:'Psicologo Spaziale',icon:'🧠',color:'#a855f7',cat:'Psychology',desc:'Studia gli effetti dell\'isolamento e dello stress in ambienti confinati per missioni di lunga durata.'},
+{id:'bio',name:'Biologo Spaziale',icon:'🌱',color:'#34d399',cat:'Space Biology',desc:'Analizza come piante e cellule umane reagiscono alla microgravità e alle radiazioni cosmiche.'},
+{id:'leg',name:'Avvocato Spaziale',icon:'⚖️',color:'#64748b',cat:'Law & Policy',desc:'Gestisce trattati sullo sfruttamento di risorse extraterrestri e responsabilità per detriti spaziali.'},
+{id:'eclss',name:'Ingegnere Sistemi Supporto Vitale',icon:'💨',color:'#0ea5e9',cat:'Life Support',desc:'Progetta e gestisce i sistemi che producono aria, acqua e controllano l\'ambiente delle capsule spaziali.'},
+{id:'arch',name:'Space Architect',icon:'🏗️',color:'#fb923c',cat:'Architecture',desc:'Progetta habitat per la Luna o Marte, ottimizzando spazi ridotti per la vita umana a lungo termine.'},
+{id:'isru',name:'Esperto Gestione Risorse (ISRU)',icon:'⛏️',color:'#a78bfa',cat:'Resources',desc:'Sviluppa tecnologie per estrarre e riciclare risorse locali: acqua da rocce, carburante da regolite.'},
+{id:'def',name:'Esperto Difesa Planetaria',icon:'☄️',color:'#ef4444',cat:'Planetary Defense',desc:'Monitora i cieli e sviluppa strategie per deviare asteroidi in rotta di collisione con la Terra.'},
+{id:'edu',name:'Educatore e Divulgatore Spaziale',icon:'📢',color:'#e879f9',cat:'Science Comm.',desc:'Traduce scoperte scientifiche complesse per il pubblico, i media e le istituzioni politiche.'},
+{id:'hist',name:'Storico e Archeologo Spaziale',icon:'📜',color:'#d4a017',cat:'History',desc:'Studia la corsa allo spazio, conserva i resti tecnologici su altri mondi e documenta l\'era spaziale.'},
+];
+
+/* ===== DOMANDE — tutte le domande del documento ===== */
+const Q=[
+/* INGEGNERE AEROSPAZIALE */
+{q:'Qual è la differenza tra un profilo alare subsonico e uno supersonico?',a:['Nessuna differenza','Il subsonico è più spesso, il supersonico è più sottile e affilato','Il supersonico ha più lift','Il subsonico ha ali più corte'],c:1,cat:'Aerodinamica'},
+{q:'Come si calcola la portanza (L) in funzione della densità dell\'aria?',a:['L = massa × gravità','L = ½ × ρ × v² × S × CL','L = forza × distanza','L = pressione × volume'],c:1,cat:'Aerodinamica'},
+{q:'Cos\'è lo "strato limite" in aerodinamica?',a:['Il bordo esterno dell\'atmosfera','Lo strato d\'aria a contatto con la superficie dove la velocità varia da zero a quella del flusso libero','Il limite di velocità del suono','L\'altitudine massima raggiungibile'],c:1,cat:'Aerodinamica'},
+{q:'Come si gestisce il centro di pressione rispetto al centro di massa?',a:['Devono sempre coincidere','Il centro di pressione deve essere dietro il centro di massa per la stabilità','Il centro di pressione deve essere davanti','Non importa la posizione relativa'],c:1,cat:'Aerodinamica'},
+{q:'Cos\'è l\'allungamento alare (aspect ratio) e come influisce sull\'efficienza?',a:['Il rapporto lunghezza/larghezza; alto AR riduce la resistenza indotta','Il peso dell\'ala; basso AR significa meno peso','L\'angolo dell\'ala; AR alto significa più resistenza','Il materiale dell\'ala'],c:0,cat:'Aerodinamica'},
+{q:'Come si progettano le winglets per ridurre i vortici d\'estremità?',a:['Si allungano le ali','Le winglets deviano il flusso d\'aria attorno all\'estremità alare riducendo la resistenza indotta','Si piegano le ali verso il basso','Si aumenta la velocità di volo'],c:1,cat:'Aerodinamica'},
+{q:'Qual è l\'effetto del numero di Mach sulla stabilità di un velivolo?',a:['Nessun effetto','Al transsonico il centro di pressione si sposta posteriormente causando instabilità','Il velivolo diventa sempre più stabile','Il Mach non ha effetti sulla stabilità'],c:1,cat:'Aerodinamica'},
+{q:'Come si calcola il carico alare e perché è critico al decollo?',a:['Peso/area alare; alto carico alare richiede velocità di decollo più elevata','Lunghezza/spessore; influisce sul rollout','Portanza/peso; deve essere >1 per volare','Massa/spinta; più è basso meglio è'],c:0,cat:'Aerodinamica'},
+{q:'Cos\'è la "regola delle aree" nella progettazione di jet supersonici?',a:['La regola che definisce la dimensione minima delle ali','Il principio per cui la sezione trasversale totale deve variare gradualmente per ridurre la resistenza d\'onda','La legge sull\'area dei motori','La regola per il calcolo del carburante'],c:1,cat:'Aerodinamica'},
+{q:'Come si simula il rientro atmosferico in un tunnel del vento al plasma?',a:['Non si può simulare','Si usa un arco elettrico per ionizzare il gas e riprodurre le condizioni di rientro ad alta entalpia','Si usa vento freddo ad alta velocità','Si usa la centrifuga'],c:1,cat:'Aerodinamica'},
+{q:'Cos\'è l\'instabilità aeroelastica (flutter) e come si previene?',a:['Vibrazione armonica benefica','Oscillazione autoalimentata tra forze aerodinamiche e strutturali; prevenuta aumentando la rigidità o spostando la massa','Un tipo di resistenza aerodinamica','Un fenomeno solo nei razzi'],c:1,cat:'Aerodinamica'},
+{q:'Qual è la differenza tra stabilità statica e dinamica?',a:['Sono la stessa cosa','La statica riguarda la risposta iniziale a una perturbazione, la dinamica il comportamento nel tempo','La dinamica è solo per razzi','La statica è per velivoli subsonici'],c:1,cat:'Aerodinamica'},
+{q:'Come funziona un motore turbofan ad alto rapporto di bypass?',a:['Brucia tutto il carburante nel nucleo','La maggior parte della spinta viene dal fan esterno che spinge aria senza bruciarla, più efficiente del turbojet','Usa solo aria esterna senza bruciare carburante','Funziona solo nel vuoto'],c:1,cat:'Propulsione'},
+{q:'Cos\'è il postbruciatore e quando viene utilizzato?',a:['Un serbatoio di riserva','Inietta carburante aggiuntivo dopo la turbina per aumentare la spinta a costo di altissimo consumo, usato per i supersoici','Un sistema di raffreddamento','Un filtro per i gas di scarico'],c:1,cat:'Propulsione'},
+{q:'Come si calcola la spinta specifica di un motore a razzo?',a:['Spinta / peso secco del motore','Spinta / flusso di massa del propellente consumato (equivalente all\'Isp)','Potenza / velocità di volo','Temperatura / pressione della camera'],c:1,cat:'Propulsione'},
+{q:'Quali sono i vantaggi dell\'idrogeno liquido come propellente?',a:['È economico e facile da stoccare','Altissima energia specifica e Isp molto elevato, ma richiede stoccaggio criogenico a -253°C','È stabile a temperatura ambiente','Non richiede ossidante'],c:1,cat:'Propulsione'},
+{q:'Come funziona l\'ugello convergente-divergente (de Laval)?',a:['Rallenta i gas di scarico','Accelera i gas dalla velocità subsonica a quella supersonica, massimizzando la spinta','È usato solo per il raffreddamento','Filtra i gas di scarico'],c:1,cat:'Propulsione'},
+{q:'Come si gestisce il raffreddamento rigenerativo della camera di combustione?',a:['Si usano pannelli radianti','Il propellente stesso scorre attorno alla camera prima di essere iniettato, assorbendo calore','Si usano materiali refrattari','Non è necessario raffreddare'],c:1,cat:'Propulsione'},
+{q:'Cos\'è un motore scramjet?',a:['Un motore a razzo avanzato','Un motore a reazione supersonico dove la combustione avviene a flusso supersonico, senza turbine','Un tipo di motore ionico','Un motore ibrido auto-spaziale'],c:1,cat:'Propulsione'},
+{q:'Come si controlla il vettore di spinta (Gimbal)?',a:['Ruotando il veicolo intero','Inclinando il motore attorno a perni per direzionare la spinta e controllare l\'assetto del razzo','Aprendo valvole','Cambiando il carburante'],c:1,cat:'Propulsione'},
+{q:'Perché si usa l\'alluminio-litio nelle strutture aerospaziali?',a:['È più economico dell\'acciaio','È il 10% più leggero dell\'alluminio standard con rigidezza maggiore','Ha il punto di fusione più alto','Resiste meglio alle radiazioni'],c:1,cat:'Strutture'},
+{q:'Come si comporta la fibra di carbonio sotto sforzo di compressione?',a:['È identica alla trazione','È sensibile alla delaminazione e al "kinking" delle fibre, richiede progettazione attenta','È più resistente che in trazione','Non può sopportare compressione'],c:1,cat:'Strutture'},
+{q:'Come si progetta uno scudo termico ablativo?',a:['Si usa metallo spesso','Il materiale si vaporizza in modo controllato dissipando il calore prima che raggiunga la struttura','Si usa acqua per raffreddare','Si rinnova durante il volo'],c:1,cat:'Strutture'},
+{q:'Cos\'è il fenomeno del "creep" nelle turbine?',a:['Un errore di calibrazione','La deformazione plastica lenta e progressiva di un materiale sotto stress elevato a temperature alte','Un tipo di vibrazioni','Un guasto elettronico'],c:1,cat:'Strutture'},
+{q:'Quali sono i vantaggi della stampa 3D per gli iniettori di un motore?',a:['Solo economici','Permette geometrie interne complesse impossibili con la lavorazione tradizionale, riducendo peso e parti','Solo estetici','Non si usa ancora per componenti critici'],c:1,cat:'Strutture'},
+{q:'Come funziona il sistema di controllo ambientale (ECLSS)?',a:['Controlla solo la temperatura','Gestisce aria, pressione, umidità, rimozione CO₂ e riciclo dell\'acqua per mantenere l\'ambiente vivibile','Controlla solo l\'ossigeno','È solo un termostato avanzato'],c:1,cat:'Sistemi'},
+{q:'Cos\'è la ridondanza "fly-by-wire"?',a:['Un sistema di volo manuale di riserva','Sistemi di controllo elettronici multipli e indipendenti che garantiscono il funzionamento anche in caso di guasto','Il sistema primario di controllo','Una tecnica di manutenzione'],c:1,cat:'Sistemi'},
+{q:'Cos\'è il "Max Q" (massima pressione dinamica)?',a:['La massima velocità del razzo','Il punto della traiettoria di salita dove lo stress aerodinamico sulla struttura è massimo','La massima quota raggiunta','La massima temperatura del motore'],c:1,cat:'Sistemi'},
+{q:'Come si progetta un sistema di separazione degli stadi?',a:['Si usa una sega meccanica','Bulloni esplosivi, meccanismi pirotecnici o dispositivi pneumatici garantiscono la separazione netta e simultanea','Si usa la gravità','Si stacca manualmente'],c:1,cat:'Sistemi'},
+{q:'Cos\'è il "deorbiting" e come si pianifica?',a:['Il lancio del satellite','La manovra per abbassare l\'orbita e far rientrare il satellite in atmosfera in modo controllato entro 25 anni','Il cambio di orbita operativa','La comunicazione finale'],c:1,cat:'Sistemi'},
+/* GNC */
+{q:'Qual è la differenza tra navigazione inerziale e navigazione satellitare?',a:['Sono identiche','L\'inerziale usa accelerometri e giroscopi (autonoma), quella satellitare usa segnali GPS (dipendente da infrastruttura esterna)','L\'inerziale usa stelle','La satellitare non si usa nello spazio'],c:1,cat:'GNC - Navigazione'},
+{q:'Come funziona un\'unità di misura inerziale (IMU)?',a:['Misura la velocità tramite GPS','Combina accelerometri e giroscopi per misurare accelerazioni e rotazioni, integrandole nel tempo per ottenere posizione e orientamento','Misura solo la quota','Usa segnali radio'],c:1,cat:'GNC - Navigazione'},
+{q:'Come si usa uno Star Tracker per l\'assetto spaziale?',a:['Conta le stelle visibili','Fotografia le stelle e confronta il pattern con un catalogo per determinare l\'orientamento preciso del veicolo in 3D','Misura la luminosità stellare','Naviga solo di notte'],c:1,cat:'GNC - Navigazione'},
+{q:'Come funziona il Filtro di Kalman esteso (EKF)?',a:['È un algoritmo di intelligenza artificiale','Un algoritmo ricorsivo che stima lo stato di un sistema combinando previsioni del modello e misurazioni dei sensori con pesi ottimali','Un tipo di filtro del segnale radio','Un sistema di correzione GPS'],c:1,cat:'GNC - Navigazione'},
+{q:'Qual è l\'effetto della relatività sul tempo dei satelliti GPS?',a:['Nessun effetto misurabile','I satelliti sono più veloci (rallentano gli orologi per la relatività speciale) e più lontani dalla Terra (accelerano per la generale), errore netto ~38 µs/giorno','Solo la relatività speciale conta','Solo la relatività generale conta'],c:1,cat:'GNC - Navigazione'},
+{q:'Cos\'è il "Dead Reckoning"?',a:['Una manovra di emergenza','Stima della posizione attuale basata su posizione precedente nota, velocità e direzione, senza riferimenti esterni','La navigazione tramite stelle','Il calcolo dell\'orbita finale'],c:1,cat:'GNC - Navigazione'},
+{q:'Cos\'è la navigazione tramite Pulsar (XNAV)?',a:['Navigazione usando segnali radio terrestri','Uso dei segnali X regolari delle pulsar come fari cosmici ultra-precisi per la navigazione autonoma interstellare','Navigazione vicino ai pianeti','Un sistema di backup GPS'],c:1,cat:'GNC - Navigazione'},
+{q:'Come si gestisce l\'incertezza dei sensori (covarianza)?',a:['Si ignorano le misure incerte','Si usa la matrice di covarianza per quantificare l\'incertezza e combinarla ottimalmente con le previsioni del modello nel filtro di Kalman','Si usa solo il sensore più preciso','Si fanno molte misure e si fa la media'],c:1,cat:'GNC - Navigazione'},
+{q:'Cos\'è una traiettoria di trasferimento di Hohmann?',a:['La traiettoria più veloce','La traiettoria ellittica più efficiente in termini di carburante per trasferire un veicolo tra due orbite circolari','Una traiettoria diretta al pianeta target','Un\'orbita polare'],c:1,cat:'GNC - Guida'},
+{q:'Come si calcola il Δv necessario per un cambio di inclinazione orbitale?',a:['È sempre uguale all\'orbita di Hohmann','Dipende dall\'inclinazione attuale e dalla velocità orbitale; cambi di inclinazione grandi sono estremamente costosi in Δv','Non serve Δv per cambiare inclinazione','Si usa solo la gravità planetaria'],c:1,cat:'GNC - Guida'},
+{q:'Come funziona il Gravity Assist (fionda gravitazionale)?',a:['Usa la gravità del Sole','Sfrutta la gravità di un pianeta durante un sorvolo per accelerare o decelerare la sonda scambiando momento angolare con il pianeta','Usa la Luna come trampolino','Richiede carburante aggiuntivo'],c:1,cat:'GNC - Guida'},
+{q:'Come si progetta una traiettoria a spinta continua (motori ionici)?',a:['È uguale a una traiettoria balistica','Richiede ottimizzazione numerica (es. metodo di Pontryagin) per minimizzare il Δv con spinte basse ma continue per mesi o anni','Si usa solo per orbite basse','È sempre una spirale'],c:1,cat:'GNC - Guida'},
+{q:'Cos\'è un punto di Lagrange e come vi si mantiene l\'orbita (Halo orbit)?',a:['Un punto di rifornimento nello spazio','Un punto dove la gravità combinata di due corpi massicci bilancia la forza centrifuga; si mantiene l\'orbita con piccole correzioni periodiche','Un punto privo di radiazioni','Un punto di atterraggio sicuro'],c:1,cat:'GNC - Guida'},
+{q:'Come funzionano le ruote di reazione (Reaction Wheels)?',a:['Bruciano carburante','Motori elettrici che ruotano masse interne, creando una coppia opposta per controllare l\'assetto senza propellente','Pannelli solari che ruotano','Giroscopi passivi'],c:1,cat:'GNC - Controllo'},
+{q:'Cos\'è un CMG (Control Moment Gyroscope)?',a:['Un tipo di motore ionico','Un giroscopio a velocità costante con giunti cardanici che genera grandi coppie cambiando la direzione del momento angolare','Un sensore di direzione','Un sistema di navigazione stellare'],c:1,cat:'GNC - Controllo'},
+{q:'Come si progetta un controllore PID per un satellite?',a:['Si usano solo tabelle pre-calcolate','Si sintonizzano i guadagni proporzionale, integrale e derivativo per equilibrare velocità di risposta, stabilità e eliminazione dell\'errore stazionario','È identico a quello terrestre','Il PID non funziona nello spazio'],c:1,cat:'GNC - Controllo'},
+{q:'Cos\'è lo "sloshing" del carburante e come rovina il controllo?',a:['Un tipo di vibrazione meccanica','Il movimento del propellente liquido nei serbatoi crea forze non modellate che disturbano l\'assetto e possono causare instabilità','Un problema di elettronica','Non influisce sul controllo'],c:1,cat:'GNC - Controllo'},
+{q:'Come si stabilizza un satellite rotante (spin stabilization)?',a:['Non è possibile','Si sfrutta la rigidità giroscopica: il momento angolare del satellite in rotazione resiste alle perturbazioni mantenendo l\'asse di spin stabile','Si usa un braccio robotico','Si usa un\'antenna direzionale'],c:1,cat:'GNC - Controllo'},
+{q:'Cos\'è il "Hardware-in-the-Loop" (HIL) testing?',a:['Un test solo software','Il software di volo reale viene testato interfacciandolo con simulatori hardware fisici che mimano l\'elettronica del veicolo','Un test in orbita bassa','Un tipo di calibrazione'],c:1,cat:'GNC - Test'},
+{q:'Cos\'è una simulazione Monte Carlo per il GNC?',a:['Un gioco al computer','Migliaia di simulazioni con parametri variati casualmente per valutare la robustezza del sistema di controllo in condizioni incerte','Una simulazione grafica','Una simulazione accelerata'],c:1,cat:'GNC - Test'},
+/* TELECOMUNICAZIONI */
+{q:'Qual è la differenza fisica tra la propagazione in Banda X e Banda Ka?',a:['Solo la frequenza del nome','La Banda Ka (26-40 GHz) ha frequenza più alta, quindi più larghezza di banda disponibile ma maggiore attenuazione da pioggia rispetto alla Banda X (8-12 GHz)','Sono identiche fisicamente','La Banda X è più moderna'],c:1,cat:'Telecomunicazioni - RF'},
+{q:'Cos\'è il "Link Budget" e quali variabili lo compongono?',a:['Il budget economico della missione','Il calcolo della potenza del segnale che arriva al ricevitore: potenza TX, guadagni antenne, perdita di percorso, rumore termico, margine di sistema','Solo la potenza del trasmettitore','La distanza di comunicazione massima'],c:1,cat:'Telecomunicazioni - RF'},
+{q:'Cos\'è la figura di merito G/T di una stazione di terra?',a:['Guadagno / Temperatura come misura della sensitività di ricezione','Il rapporto tra guadagno antenna e temperatura di rumore del sistema; misura fondamentale per la qualità di ricezione','Il guadagno termico del sistema','Un indice di efficienza economica'],c:0,cat:'Telecomunicazioni - RF'},
+{q:'Come funziona la polarizzazione circolare e perché si usa nello spazio?',a:['Non si usa nello spazio','Il campo elettrico ruota durante la propagazione; elimina il problema della rotazione di Faraday e riduce la sensibilità all\'orientamento dell\'antenna','È solo per le antenne terrestri','Aumenta la velocità di trasmissione'],c:1,cat:'Telecomunicazioni - RF'},
+{q:'Come si comporta un segnale radio durante il blackout da plasma al rientro?',a:['Il segnale passa normalmente','Lo strato di plasma ionizzato attorno al veicolo riflette o assorbe le onde radio, causando una interruzione totale delle comunicazioni di 4-16 minuti','Il segnale viene amplificato','Si usa luce laser come alternativa'],c:1,cat:'Telecomunicazioni - RF'},
+{q:'Come funziona un\'antenna a schiera di fase (Phased Array) e come orienta il raggio?',a:['Ruota meccanicamente','Variando la fase del segnale emesso da ciascun elemento, l\'interferenza costruttiva crea un raggio direzionale orientabile elettronicamente senza parti mobili','È un\'antenna parabolica avanzata','Usa uno specchio mobile'],c:1,cat:'Telecomunicazioni - Antenne'},
+{q:'Cos\'è un amplificatore a tubo a onde viaggianti (TWTA)?',a:['Un amplificatore digitale','Un dispositivo a vuoto che amplifica segnali RF ad alta potenza con ottima efficienza; preferito nello spazio per la sua affidabilità nel vuoto','Un preamplificatore per antenne','Un convertitore di frequenza'],c:1,cat:'Telecomunicazioni - Antenne'},
+{q:'Cos\'è il "multipactor effect" nei componenti RF sottovuoto?',a:['Un tipo di modulazione','Un fenomeno di ionizzazione a cascata nel vuoto dove gli elettroni secondari si moltiplicano in risonanza con il campo RF, causando guasti','Un problema termico','Un\'interferenza da radiazioni'],c:1,cat:'Telecomunicazioni - Antenne'},
+{q:'Cos\'è lo standard CCSDS e perché è universale?',a:['Un formato di file proprietario','Il Consultative Committee for Space Data Systems definisce protocolli standardizzati per la comunicazione spaziale, usati da NASA, ESA, JAXA per l\'interoperabilità','Un sistema operativo spaziale','Un protocollo solo per Marte'],c:1,cat:'Telecomunicazioni - Protocolli'},
+{q:'Come funziona la correzione degli errori (FEC) tramite codici Reed-Solomon?',a:['Ritrasmette i dati persi','Aggiunge ridondanza matematica ai dati che permette di ricostruire i bit corrotti dalle radiazioni senza richiedere ritrasmissione','Usa solo la ridondanza hardware','Elimina il rumore all\'antenna'],c:1,cat:'Telecomunicazioni - Protocolli'},
+{q:'Cos\'è il DTN (Delay-Tolerant Networking)?',a:['Una rete internet lenta','Un\'architettura di rete che gestisce i lunghi ritardi di comunicazione interplanetari (fino a 22 minuti su Marte) tramite store-and-forward','Un protocollo di backup','Un sistema solo per le emergenze'],c:1,cat:'Telecomunicazioni - Protocolli'},
+{q:'Cos\'è il Deep Space Network (DSN) della NASA?',a:['Una rete di satelliti vicino alla Terra','Una rete globale di tre stazioni (California, Spagna, Australia) con antenne giganti (fino a 70m) per comunicare con le sonde nel Sistema Solare','Un sistema di comunicazione militare','Una rete di telescopi radio'],c:1,cat:'Telecomunicazioni - Infrastrutture'},
+{q:'Quali sono le sfide delle comunicazioni ottiche (Lasercom) rispetto alle Radio?',a:['Il laser è sempre peggiore','Il laser offre velocità molto maggiori ma richiede puntamento preciso sub-microradiante e soffre di interferenze atmosferiche (nuvole)','Sono identiche in termini di sfide','Il laser non può funzionare nel vuoto'],c:1,cat:'Telecomunicazioni - Futuro'},
+/* ROBOTICA */
+{q:'Qual è la differenza tra cinematica diretta e cinematica inversa?',a:['Sono la stessa cosa','La diretta calcola la posizione dell\'end-effector dati gli angoli dei giunti; l\'inversa trova gli angoli necessari per raggiungere una posizione target','La diretta è più difficile','L\'inversa non ha sempre soluzione unica'],c:1,cat:'Robotica - Meccanica'},
+{q:'Come si gestiscono i giunti meccanici che operano a -150°C?',a:['Con lubrificanti standard','Si usano lubrificanti solidi (bisolfuro di molibdeno), ceramiche e leghe speciali che non diventano fragili alle basse temperature','Con riscaldamento continuo','I giunti non lavorano a quelle temperature'],c:1,cat:'Robotica - Meccanica'},
+{q:'Quali sono i vantaggi degli attuatori a onde armoniche (Harmonic Drives)?',a:['Sono i più economici','Zero backlash, altissimo rapporto di riduzione in volume compatto, ideali per la precisione richiesta nello spazio','Sono i più veloci','Resistono meglio alle radiazioni'],c:1,cat:'Robotica - Meccanica'},
+{q:'Come funziona il sistema di sospensioni Rocker-Bogie dei rover?',a:['Un sistema di ammortizzatori idraulici','Un meccanismo passivo con bracci collegati che permette a 6 ruote di mantenere il contatto con il suolo su terreni rocciosi senza motori di sospensione','Un sistema di sospensione attivo','Un tipo di cingolo'],c:1,cat:'Robotica - Locomozione'},
+{q:'Come funzionano le telecamere stereoscopiche per la navigazione dei rover?',a:['Come un singolo occhio ma più potente','Due telecamere separate come gli occhi umani calcolano la disparità tra le immagini per determinare la distanza degli oggetti in 3D','Misurano solo la luminosità','Usano infrarosso'],c:1,cat:'Robotica - Percezione'},
+{q:'Cos\'è la tecnica SLAM applicata ai rover?',a:['Un sistema di rallentamento','Simultaneous Localization and Mapping: il rover crea una mappa dell\'ambiente mentre determina simultaneamente la propria posizione in essa','Un tipo di navigazione stellare','Un algoritmo per trovare minerali'],c:1,cat:'Robotica - Percezione'},
+{q:'Come si gestisce la latenza (ritardo) nei comandi Terra-Marte?',a:['Si trasmette più veloce','Il ritardo di 4-22 minuti rende impossibile il controllo diretto; il rover opera in modo semi-autonomo, eseguendo sequenze di comandi pianificate','Si usano trasmettitori più potenti','Si usa un satellite relè orbittante'],c:1,cat:'Robotica - Autonomia'},
+{q:'Cos\'è il ruolo dell\'Edge Computing nei robot spaziali?',a:['Una tecnica di comunicazione','L\'elaborazione dei dati direttamente a bordo del robot piuttosto che trasmetterli a Terra, necessaria per l\'autonomia in tempo reale','Un tipo di processore','Un sistema di memoria'],c:1,cat:'Robotica - Autonomia'},
+/* MATERIALI */
+{q:'Perché non si può usare la plastica comune per l\'esterno di un satellite?',a:['È troppo pesante','La plastica comune degenera rapidamente per ossigeno atomico, UV estremo, cicli termici e radiazioni; si degraderebbe in pochi orbite','È troppo costosa','Non è abbastanza rigida'],c:1,cat:'Materiali'},
+{q:'A cosa serve la stagnola dorata (MLI - Multi-Layer Insulation) che avvolge i satelliti?',a:['Protezione dai detriti','Isolamento termico: i molti strati di film sottili con spazi vuoti tra essi riducono il trasferimento di calore per irraggiamento di oltre il 99%','Comunicazioni radio','Protezione dalle radiazioni'],c:1,cat:'Materiali'},
+{q:'Cos\'è l\'outgassing e perché può appannare i telescopi?',a:['Un processo di purificazione','Il rilascio di molecole adsorbite o disciolte da materiali nel vuoto; i vapori si condensano sulle ottiche dei telescopi riducendone l\'efficienza','Un tipo di propulsione','Un fenomeno atmosferico'],c:1,cat:'Materiali'},
+{q:'Cos\'è la "saldatura a freddo" (cold welding) involontaria nello spazio?',a:['Una tecnica di giunzione sicura','Nel vuoto, la stessa superficie metallica nativa di due metalli identici può aderire spontaneamente per forze atomiche, bloccando i meccanismi','Un fenomeno di raffreddamento','Un tipo di corrosione'],c:1,cat:'Materiali'},
+{q:'Cos\'è un Whipple Shield per la protezione dai detriti?',a:['Un scudo singolo spesso','Due o più strati separati da spazio vuoto; il primo strato vaporizza il detrito ad alta velocità, distribuendo l\'impatto sul secondo strato','Un campo magnetico protettivo','Un rilevatore di detriti'],c:1,cat:'Materiali'},
+{q:'Quali sono i vantaggi dell\'alluminio-litio nelle strutture spaziali?',a:['È più economico dell\'alluminio standard','È il 10% più leggero con rigidezza maggiore, riducendo la massa strutturale - fondamentale per abbassare i costi di lancio','Ha il punto di fusione più alto','Resiste meglio alle radiazioni'],c:1,cat:'Materiali'},
+{q:'Cos\'è la sinterizzazione della regolite lunare per la costruzione?',a:['Un processo chimico di estrazione','Il riscaldamento della polvere lunare (regolite) al di sotto del punto di fusione per farla agglomerare in mattoni solidi senza additivi terrestri','Un processo di raffreddamento','Un metodo di pulizia'],c:1,cat:'Materiali'},
+{q:'Cosa sono le leghe a memoria di forma (SMA) e come si usano nello spazio?',a:['Leghe che cambiano colore con la temperatura','Materiali (come il Nitinol) che dopo deformazione recuperano la forma originale quando riscaldati; usati per dispiegamento antenne e strutture','Leghe che aumentano di peso','Materiali per scudi termici'],c:1,cat:'Materiali'},
+{q:'Perché il berillio è usato per gli specchi del James Webb Space Telescope?',a:['È il metallo più economico','Eccellente rapporto rigidezza/peso, buona conducibilità termica e comportamento prevedibile alle temperature criogeniche (-233°C) dell\'orbita L2','È trasparente all\'infrarosso','Ha la superficie più riflettente'],c:1,cat:'Materiali'},
+/* ASTROFISICA */
+{q:'Di che cosa è fatta principalmente una stella?',a:['Roccia fusa e gas','Principalmente idrogeno (~74%) ed elio (~24%), con tracce di elementi più pesanti','Solo gas ad alta temperatura','Gas e polvere cosmica in parti uguali'],c:1,cat:'Astrofisica'},
+{q:'Perché il Sole ci sembra giallo ma le altre stelle hanno colori diversi?',a:['Il Sole è giallo per la sua composizione unica','Il colore dipende dalla temperatura superficiale: stelle più calde sono blu/bianche, più fredde rosse. Il Sole (5.778K) è in realtà bianco-giallastro, il giallo è l\'atmosfera terrestre','Il Sole emette solo luce gialla','È un\'illusione ottica'],c:1,cat:'Astrofisica'},
+{q:'Cos\'è l\'effetto Doppler applicato alla luce (Redshift)?',a:['Un difetto dei telescopi','Lo spostamento verso il rosso dello spettro di una sorgente che si allontana; prova dell\'espansione dell\'universo e fondamentale per misurare velocità cosmiche','Un fenomeno solo del suono','Un tipo di luce rossa'],c:1,cat:'Astrofisica'},
+{q:'Cos\'è la radiazione cosmica di fondo (CMB)?',a:['La luce delle galassie lontane','La "luce eco" del Big Bang, emessa 380.000 anni dopo l\'inizio dell\'universo quando si formarono i primi atomi, osservabile oggi come microonde da 2.7K','La radiazione delle stelle','Un campo magnetico cosmico'],c:1,cat:'Astrofisica'},
+{q:'Cos\'è una stella di neutroni e come si forma?',a:['Una stella che produce neutroni come carburante','Il nucleo ultradenso residuo di una supernova di una stella 8-20 masse solari; densità così alta che elettroni e protoni si fondono in neutroni','Una stella di piccole dimensioni','Una stella in formazione'],c:1,cat:'Astrofisica'},
+{q:'Qual è il limite di Chandrasekhar?',a:['Il limite di distanza delle stelle','1.4 masse solari: massa massima che una nana bianca può avere prima di collassare; supera questo limite e diventa una supernova di tipo Ia','La velocità massima di una stella','L\'energia massima di un pulsar'],c:1,cat:'Astrofisica'},
+{q:'Come si rilevano le onde gravitazionali?',a:['Con telescopi ottici potenti','Con interferometri laser (come LIGO) che misurano variazioni di distanza dell\'ordine di 10⁻¹⁸ m causate dal passaggio dell\'onda','Con radiotelescopi','Con rilevatori di neutrini'],c:1,cat:'Astrofisica'},
+{q:'Cos\'è la radiazione di Hawking?',a:['La radiazione delle stelle di neutroni','Radiazione termica teorizzata da Hawking emessa dai buchi neri per effetti quantistici vicino all\'orizzonte degli eventi, causandone lenta evaporazione','La luce riflessa dai buchi neri','La radiazione delle galassie attive'],c:1,cat:'Astrofisica'},
+{q:'Cos\'è il paradosso di Olbers?',a:['Perché il cielo è blu di giorno','Se l\'universo fosse infinito, statico e infinitamente vecchio il cielo notturno dovrebbe essere luminosissimo; la soluzione è che l\'universo ha un\'età finita ed è in espansione','Perché le stelle brillano','La contraddizione della velocità della luce'],c:1,cat:'Astrofisica'},
+{q:'Come si analizzano le atmosfere degli esopianeti tramite il metodo dei transiti?',a:['Si fotografa il pianeta direttamente','Durante il transito, la luce stellare filtra attraverso l\'atmosfera planetaria; spettroscopia di questa luce rivela le molecole presenti','Si misura solo il calo di luminosità','Si usa il radar'],c:1,cat:'Astrofisica'},
+/* ASTROBIOLOGIA */
+{q:'Di cosa hanno bisogno tutte le forme di vita sulla Terra per sopravvivere?',a:['Solo acqua e luce solare','Acqua liquida, fonte di energia (luce o chimica), carbonio organico e altri elementi (CHNOPS) in un ambiente stabile','Solo cibo e aria','Solo calore e acqua'],c:1,cat:'Astrobiologia'},
+{q:'Perché l\'acqua è considerata l\'ingrediente principale per la vita?',a:['Perché è la più abbondante','È un solvente universale che facilita le reazioni chimiche, stabilizza le temperature, trasporta nutrienti e partecipa direttamente alle reazioni biologiche','Perché è facile da trovare','Perché non reagisce con nulla'],c:1,cat:'Astrobiologia'},
+{q:'Cosa sono gli "estremofili" e perché sono importanti per l\'astrobiologia?',a:['Batteri che amano le condizioni normali','Organismi che prosperano in condizioni estreme (caldo, freddo, acido, pressione); dimostrano che la vita può adattarsi a condizioni che pensavamo impossibili su altri mondi','Animali adattati al caldo','Microbi artificiali'],c:1,cat:'Astrobiologia'},
+{q:'Cos\'è la "zona abitabile" (Goldilocks zone)?',a:['La zona dove vivono gli astronauti','La regione attorno a una stella dove le condizioni permettono l\'esistenza di acqua liquida in superficie, né troppo caldo né troppo freddo','La zona senza radiazioni','La distanza esatta Terra-Sole'],c:1,cat:'Astrobiologia'},
+{q:'Come sopravvivono i tardigradi nel vuoto spaziale?',a:['Non sopravvivono','Entrano in criptobiosi (anidrobiosi): disidratandosi al massimo, il metabolismo si ferma quasi completamente e resistono a UV, vuoto e temperature estreme','Usano l\'ossigeno dell\'aria residua','Cambiano struttura chimica'],c:1,cat:'Astrobiologia'},
+{q:'Cos\'è la "panspermia" e cos\'è la "litopanspermia"?',a:['La teoria che la vita venga dagli alieni','La panspermia ipotizza che la vita possa viaggiare tra pianeti; la litopanspermia specifica che i microbi viaggino nelle rocce espulse dagli impatti','Teorie sulle meteore','La contaminazione artificiale'],c:1,cat:'Astrobiologia'},
+{q:'Perché la presenza di ossigeno nell\'atmosfera di un esopianeta è un forte indizio di vita?',a:['L\'ossigeno è sempre presente nelle atmosfere','L\'ossigeno è altamente reattivo e si combinerebbe rapidamente con rocce e gas; la sua presenza persistente richiede una fonte continua di produzione biologica','L\'ossigeno dura per sempre','È l\'unica biosignature'],c:1,cat:'Astrobiologia'},
+{q:'Perché Encelado (luna di Saturno) è interessante per l\'astrobiologia?',a:['Ha un\'atmosfera simile alla Terra','Ha pennacchi di vapore acqueo con molecole organiche e idrogeno molecolare che suggeriscono un oceano sotterraneo con potenziali reazioni chimiche simili alle sorgenti idrotermali terrestri','Ha temperatura superficiale mite','Ha ossigeno nell\'atmosfera'],c:1,cat:'Astrobiologia'},
+{q:'Cos\'è il frazionamento isotopico del carbonio come indizio di vita?',a:['Un processo industriale','Gli organismi viventi preferiscono il carbonio-12 al carbonio-13; un rapporto ¹²C/¹³C anormalmente alto nelle rocce indica attività biologica passata','Un fenomeno puramente geologico','Un metodo per trovare acqua'],c:1,cat:'Astrobiologia'},
+{q:'Cos\'è la protezione planetaria di Categoria V?',a:['La protezione dai meteoriti','Il livello più restrittivo per missioni di ritorno campioni da ambienti potenzialmente abitabili; richiede confinamento biologico assoluto per proteggere la biosfera terrestre','La protezione dai detriti spaziali','Una categoria di astronauti'],c:1,cat:'Astrobiologia'},
+/* GEOLOGIA PLANETARIA */
+{q:'Di che cosa è fatta la superficie della Luna?',a:['Solo roccia solida','Di regolite (polvere fine prodotta dagli impatti meteoritici) su roccia basaltica nei mari e anortosite negli altopiani','Di sabbia simile al deserto','Di ghiaccio e roccia'],c:1,cat:'Geologia Planetaria'},
+{q:'Perché Marte è rosso?',a:['Per la sua atmosfera rossa','La superficie contiene ossido di ferro (Fe₂O₃, ruggine) formatosi miliardi di anni fa quando Marte aveva acqua e ossigeno nell\'atmosfera','Per i minerali radioattivi','Per la polvere cosmica'],c:1,cat:'Geologia Planetaria'},
+{q:'Come si forma un cratere da impatto complesso?',a:['Come un cratere semplice ma più grande','L\'impatto causa il collasso del cratere transiente: si forma un picco centrale per rimbalzo elastico della roccia, terrazze lungo i bordi e un diametro finale minore di quello transiente','Per erosione vulcanica','Per subsidenza del suolo'],c:1,cat:'Geologia Planetaria'},
+{q:'Come si calcola l\'età di una superficie tramite il conteggio dei crateri?',a:['Contando le rocce','Più vecchia è la superficie, più crateri ha accumulato; usando le curve di produzione calibrate con campioni lunari con età nota si stima l\'età relativa e assoluta','Misurando la rugosità','Analizzando il colore'],c:1,cat:'Geologia Planetaria'},
+{q:'Cos\'è il criovulcanismo e dove è stato osservato?',a:['Vulcanismo a temperature normali su pianeti freddi','Attività vulcanica dove il materiale eruditivo è ghiaccio d\'acqua, ammoniaca o metano invece di silicati; osservato su Encelado, Tritone, Cerere e altri corpi ghiacciati','Un tipo di ghiacciaio','Un fenomeno solo su Plutone'],c:1,cat:'Geologia Planetaria'},
+{q:'Come si usa la spettroscopia Raman per identificare minerali su un rover?',a:['Misurando solo il colore','Un laser eccita i legami molecolari del minerale; la luce diffusa ha frequenze caratteristiche (impronta digitale molecolare) che identificano il minerale specificamente','Analizzando la riflettanza','Usando un microscopio'],c:1,cat:'Geologia Planetaria'},
+{q:'Perché la presenza di ematite "blueberries" (sferule) su Marte indica acqua passata?',a:['Perché l\'ematite è blu','Le sferule di ematite grigia si formano solo in presenza di acqua che permea il sedimento e precipita il minerale attorno a nuclei, come avviene nelle sorgenti terrestri','Per la loro forma sferica','Perché sono radioattive'],c:1,cat:'Geologia Planetaria'},
+{q:'Cosa sono le meteoriti SNC e come sappiamo che vengono da Marte?',a:['Un tipo raro di carbondriti','Shergottiti, Nakhliti e Chassigniti: le bolle di gas intrappolate nella loro matrice hanno composizione identica all\'atmosfera marziana misurata da Viking','Per la loro età','Per il loro colore rosso'],c:1,cat:'Geologia Planetaria'},
+{q:'Come si formano i depositi evaporitici in crateri chiusi su Marte?',a:['Per impatti meteoritici','Acqua ricca di ioni fluisce in bacini chiusi senza drenaggio; evaporando lascia minerali precipitati (solfati, cloruri) che si accumulano in strati come le saline terrestri','Per vulcanismo locale','Per sedimentazione eolica'],c:1,cat:'Geologia Planetaria'},
+{q:'Cos\'è la differenziazione planetaria e perché è importante?',a:['La separazione dei pianeti in orbite diverse','Il processo per cui, durante la formazione, i materiali più densi (metalli) affondano formando il nucleo e quelli leggeri (silicati) salgono formando mantello e crosta','Un processo di erosione','La formazione delle lune'],c:1,cat:'Geologia Planetaria'},
+/* METEO SPAZIALE */
+{q:'Cos\'è il vento solare?',a:['Il vento sulle stelle','Un flusso continuo di plasma (protoni ed elettroni) emesso dalla corona solare a velocità di 300-800 km/s che riempie l\'eliosfera','Un fenomeno locale sulla Terra','Le particelle cosmiche galattiche'],c:1,cat:'Meteo Spaziale'},
+{q:'Perché le aurore polari si vedono solo vicino ai poli?',a:['Per la temperatura più bassa','Il campo magnetico terrestre canalizza le particelle solari cariche verso le regioni polari dove entrano nell\'atmosfera ed eccitano i gas creando le aurore','Per l\'assenza di luce solare','Per l\'altitudine maggiore'],c:1,cat:'Meteo Spaziale'},
+{q:'Cos\'è un\'espulsione di massa coronale (CME)?',a:['Un\'esplosione solare','Un\'immensa nube di plasma magnetizzato (miliardi di tonnellate) espulsa dalla corona solare; può raggiungere la Terra in 1-4 giorni causando intense tempeste geomagnetiche','Un tipo di brillamento solare','La fine del vento solare'],c:1,cat:'Meteo Spaziale'},
+{q:'Cos\'è l\'indice Kp e come viene calcolato?',a:['La potenza del vento solare','Un indice da 0 a 9 che misura l\'attività geomagnetica globale, calcolato dalla media pesata delle misurazioni di 13 stazioni magnetometriche terrestri','La velocità del vento solare','Il numero di macchie solari'],c:1,cat:'Meteo Spaziale'},
+{q:'Cos\'è il parametro Bz del campo magnetico interplanetario e perché se è negativo è pericoloso?',a:['La velocità del campo magnetico','La componente nord-sud del campo; se negativo (rivolto verso sud) si connette con il campo terrestre (rivolto verso nord) permettendo alle particelle energetiche di entrare nella magnetosfera','La forza totale del campo','La frequenza del campo'],c:1,cat:'Meteo Spaziale'},
+{q:'Cos\'è l\'evento di Carrington (1859) e perché è rilevante oggi?',a:['Il primo satellite artificiale','La più intensa tempesta solare registrata; danneggiò i telegrafi e avrebbe effetti catastrofici oggi su reti elettriche, satelliti e GPS con perdite stimate in migliaia di miliardi di dollari','Un\'eclissi solare storica','La scoperta delle macchie solari'],c:1,cat:'Meteo Spaziale'},
+{q:'Come si proteggono i satelliti "mettendoli a dormire" durante una tempesta solare?',a:['Si spengono completamente','Si mettono in "safe mode": elettronica non essenziale spenta, pannelli solari orientati per ridurre l\'esposizione ai protoni, tutte le operazioni sospese','Si orientano verso la Terra','Non è possibile proteggerli'],c:1,cat:'Meteo Spaziale'},
+{q:'Come influisce il meteo spaziale sulla densità dell\'atmosfera superiore?',a:['Non ha alcun effetto','Le tempeste solari riscaldano e gonfiano la termosfera aumentando la densità a quote LEO; questo frena i satelliti aumentando il drag e abbassando le loro orbite prematuramente','Riduce la densità atmosferica','Crea nuovi strati atmosferici'],c:1,cat:'Meteo Spaziale'},
+{q:'Cos\'è l\'anomalia del Sud Atlantico (SAA) e perché è pericolosa?',a:['Un\'anomalia gravitazionale','Una zona dove la cintura di Van Allen interna si avvicina più alla superficie terrestre a causa dell\'asse magnetico inclinato; i satelliti in transito ricevono dosi di radiazioni maggiori','Una corrente oceanica','Un\'area di bassa pressione'],c:1,cat:'Meteo Spaziale'},
+{q:'Come si simula la magnetosfera al computer per le previsioni?',a:['Non si può simulare','Si usano modelli MHD (magnetoidrodinamica) come SWMF/BATS-R-US che risolvono le equazioni del plasma magnetizzato su migliaia di processori in parallelo','Con semplici equazioni algebriche','Con dati storici solo'],c:1,cat:'Meteo Spaziale'},
+/* PROTEZIONE PLANETARIA */
+{q:'Perché bisogna pulire bene una sonda prima di mandarla su un altro pianeta?',a:['Per ragioni estetiche','Per evitare la "forward contamination": se portassimo batteri terrestri su Marte o Europa, non sapremmo mai se la vita trovata è aliena o terrestre da noi portata','Per ridurre il peso','Per migliorare le comunicazioni'],c:1,cat:'Protezione Planetaria'},
+{q:'Cos\'è il COSPAR (Committee on Space Research) in relazione alla protezione planetaria?',a:['L\'agenzia spaziale europea','L\'organismo scientifico internazionale che stabilisce le politiche e le categorie di protezione planetaria (I-V) che le agenzie spaziali devono seguire','Un tipo di pulizia chimica','Una missione spaziale'],c:1,cat:'Protezione Planetaria'},
+{q:'Perché il vuoto dello spazio non uccide tutti i microbi?',a:['Il vuoto li uccide tutti','Alcuni batteri formano spore resistenti o entrano in criptobiosi; i raggi UV sono letali ma all\'interno dei materiali i microbi possono essere schermati e sopravvivere per anni','Il vuoto preserva i microbi','Solo il freddo è un problema'],c:1,cat:'Protezione Planetaria'},
+{q:'Cos\'è la "contaminazione di ritorno" (Backward Contamination)?',a:['Il rischio di sporcare la sonda al decollo','Il rischio che campioni di ritorno da corpi potenzialmente abitabili contengano agenti biologici alieni che potrebbero danneggiare la biosfera terrestre','La contaminazione dei dati','Un problema di comunicazione'],c:1,cat:'Protezione Planetaria'},
+{q:'Cos\'è la "catena di rottura" (Break the Chain) in una missione di ritorno campioni?',a:['Un guasto meccanico','Il principio che i campioni di Marte non devono mai contaminare l\'ambiente terrestre durante tutto il trasporto; ogni step ha doppio contenimento','Una procedura di emergenza','Un tipo di sterilizzazione'],c:1,cat:'Protezione Planetaria'},
+{q:'Come si sterilizzano i componenti elettronici senza danneggiarli?',a:['Con il calore a 200°C','Si usano radiazioni ionizzanti (raggi gamma, fasci di elettroni) che uccidono i microbi senza danneggiare i circuiti, o VHP (vapore di perossido di idrogeno) a bassa temperatura','Con alcol','Con autoclave'],c:1,cat:'Protezione Planetaria'},
+/* MEDICINA SPAZIALE */
+{q:'Perché gli astronauti devono fare ginnastica ogni giorno nello spazio?',a:['Per divertimento','In microgravità muscoli e ossa non sopportano carico; senza esercizio intensivo (2-3 ore/giorno) si atrofizzano rapidamente, rendendo pericoloso il ritorno a Terra','Per rispettare il regolamento ISS','Per consumare calorie'],c:1,cat:'Medicina Spaziale'},
+{q:'Perché il viso degli astronauti sembra più gonfio in orbita?',a:['Per allergie','In microgravità i fluidi corporei non vengono trattenuti verso il basso dalla gravità e si redistribuiscono verso il torace e la testa causando edema facciale','Per stress','Per disidratazione'],c:1,cat:'Medicina Spaziale'},
+{q:'Perché le ossa diventano più deboli nello spazio?',a:['Per mancanza di calcio nel cibo','Senza il carico meccanico della gravità, gli osteoclasti (che distruggono l\'osso) diventano più attivi degli osteoblasti (che lo formano); si perde 1-2% BMD/mese','Per le radiazioni','Per l\'umidità bassa'],c:1,cat:'Medicina Spaziale'},
+{q:'Cos\'è la Sindrome SANS e come si manifesta?',a:['Una sindrome da raffreddamento','Spaceflight-Associated Neuro-ocular Syndrome: spostamento cefalico dei fluidi che aumenta la pressione intracranica, deformando il bulbo oculare e peggiorando la vista','Una sindrome da stress','Un disturbo del sonno'],c:1,cat:'Medicina Spaziale'},
+{q:'Come si effettua la rianimazione cardiopolmonare (RCP) in microgravità?',a:['Esattamente come sulla Terra','In microgravità il paziente galleggerebbe; il soccorritore deve ancorare entrambi i corpi usando stivali nella parete, cambiando tecnica (compressioni da dietro)','Non è possibile','Si usa un defibrillatore speciale'],c:1,cat:'Medicina Spaziale'},
+{q:'Cos\'è la farmacia per un viaggio verso Marte (3 anni)?',a:['Una piccola borsa di medicinali','Deve coprire tutte le emergenze possibili (chirurgia, psichiatria, radiologia) in modo autonomo; i medicinali devono essere ricondizionati per durare anni e resistere alle radiazioni','Un ospedale completo','Solo antidolorifici e antibiotici'],c:1,cat:'Medicina Spaziale'},
+{q:'Come influisce la microgravità sull\'espressione genica (epigenetica)?',a:['Non ha effetti genetici','Altera i pattern di metilazione del DNA e l\'espressione di migliaia di geni (accertato dal Twins Study NASA), con effetti sul sistema immunitario, cardiovascolare e su invecchiamento cellulare','Accelera l\'evoluzione','Cambia permanentemente il DNA'],c:1,cat:'Medicina Spaziale'},
+/* PSICOLOGIA SPAZIALE */
+{q:'Cos\'è l\'"Overview Effect" (effetto della panoramica)?',a:['La vista delle stelle','Un cambiamento cognitivo e emotivo profondo riportato dagli astronauti vedendo la Terra dall\'orbita: senso di fragilità del pianeta, interconnessione dell\'umanità, prospettiva trasformata','Un disturbo visivo','Un effetto della microgravità sulla vista'],c:1,cat:'Psicologia Spaziale'},
+{q:'Cos\'è il "fenomeno del terzo quarto" nelle missioni lunghe?',a:['Il terzo turno di guardia','Un calo di morale, motivazione e coesione del gruppo tipicamente a circa i 3/4 della missione, quando la fine è ancora lontana e la routine ha stancato','Una crisi al terzo mese','Un effetto delle radiazioni'],c:1,cat:'Psicologia Spaziale'},
+{q:'Cos\'è lo "spostamento della colpa verso l\'esterno" (Earth-outgroup bias)?',a:['Un errore di navigazione','La tendenza degli astronauti isolati a sviluppare un senso di "noi vs loro" (equipaggio vs controllo missione), attribuendo problemi e ritardi alle persone a Terra','Un fenomeno normale di bonding','Un sintomo di depressione'],c:1,cat:'Psicologia Spaziale'},
+{q:'Come si gestisce la leadership se il comandante diventa psicologicamente incapace?',a:['Si torna sulla Terra immediatamente','I protocolli prevedono un secondo in comando addestrato, una catena di comando chiara, e consulenza psicologica a Terra; in casi estremi il controllo missione può prendere decisioni','Non esistono protocolli','Si vota democraticamente'],c:1,cat:'Psicologia Spaziale'},
+{q:'Cos\'è il monitoraggio comportamentale non intrusivo?',a:['Le telecamere di sicurezza','L\'analisi passiva di indicatori fisiologici e comportamentali (qualità voce, pattern di sonno, attività, comunicazioni) per rilevare precocemente stress o problemi mentali senza esami invasivi','I colloqui psicologici regolari','Un questionario settimanale'],c:1,cat:'Psicologia Spaziale'},
+/* BIOLOGIA SPAZIALE */
+{q:'Come fanno le piante a sapere dove è il "basso" nello spazio (gravitropismo)?',a:['Seguono solo la luce','Usano gli amiloplasti (statoliti) che sedimentano per gravità; in microgravità questo senso si perde e le radici crescono in modo disorganizzato','Non crescono nello spazio','Seguono i campi magnetici'],c:1,cat:'Biologia Spaziale'},
+{q:'Perché i batteri diventano più resistenti agli antibiotici sulla ISS?',a:['Per le radiazioni solari','In microgravità cambiano l\'espressione genica, formano biofilm più densi e le molecole di antibiotico diffondono meno efficacemente; possono diventare fino a 13 volte meno sensibili','Per la dieta diversa degli astronauti','Per il vuoto parziale'],c:1,cat:'Biologia Spaziale'},
+{q:'Cos\'è la "meccanotrasduzione" cellulare e perché è alterata in microgravità?',a:['Un processo muscolare','La capacità delle cellule di percepire e rispondere a forze meccaniche (gravità, pressione); in microgravità questa segnalazione è assente o alterata modificando differenziazione e crescita cellulare','Un tipo di divisione cellulare','Il metabolismo cellulare'],c:1,cat:'Biologia Spaziale'},
+{q:'Cos\'è un ecosistema chiuso autosufficiente (BIOS-3)?',a:['Un sistema di filtraggio dell\'aria','Un sistema sperimentale (realizzato in URSS) dove piante, microbi e umani riciclano aria, acqua e nutrienti senza input dall\'esterno, simulando la biochimiche di un pianeta chiuso','Un tipo di navicella spaziale','Un laboratorio sotterraneo'],c:1,cat:'Biologia Spaziale'},
+/* DIRITTO SPAZIALE */
+{q:'Cosa dice il Trattato sullo Spazio Esterno del 1967 (Outer Space Treaty)?',a:['Chi arriva primo possiede il territorio','Lo spazio non può essere rivendicato da nessuna nazione, i corpi celesti sono "patrimonio comune dell\'umanità", è vietato posizionare armi nucleari in orbita','Regola il traffico spaziale commerciale','Istituisce una polizia spaziale'],c:1,cat:'Diritto Spaziale'},
+{q:'Se un satellite cade sulla tua casa, chi paga?',a:['Il costruttore del satellite','Lo Stato di lancio (Launch State) è assolutamente responsabile dei danni in superficie secondo la Liability Convention del 1972, indipendentemente dalla colpa','Nessuno è responsabile','L\'assicurazione del proprietario di casa'],c:1,cat:'Diritto Spaziale'},
+{q:'Cosa sono gli Accordi Artemis e cosa cambiano?',a:['Un accordo solo tra USA e Russia','Accordi bilaterali proposti dalla NASA per stabilire norme di comportamento per l\'esplorazione lunare: condivisione dati, interoperabilità, zone di sicurezza; non trattato ONU ma accordi bilaterali','Un trattato della Nazioni Unite','Un accordo commerciale'],c:1,cat:'Diritto Spaziale'},
+{q:'Cos\'è l\'ITAR (International Traffic in Arms Regulations)?',a:['Un dazio sulle importazioni spaziali','Un regolamento USA che controlla l\'export di tecnologia militare e spaziale (inclusa tecnologia dual-use); limita la condivisione internazionale e ha grande impatto sulla cooperazione spaziale','Un accordo di libero scambio','Una legge sulla sicurezza aeroportuale'],c:1,cat:'Diritto Spaziale'},
+{q:'Può una nazione privata estrarre minerali dagli asteroidi legalmente?',a:['No, è proibito dal diritto internazionale','La legge USA del 2015 (CSLCA) garantisce la proprietà delle risorse estratte ai cittadini USA; altri paesi hanno leggi simili, ma il diritto internazionale non lo vieta esplicitamente','Solo le agenzie governative possono farlo','Sì, ma solo gli asteroid vicini'],c:1,cat:'Diritto Spaziale'},
+{q:'Come si gestisce il traffico spaziale per evitare collisioni?',a:['Con un sistema GPS globale','Tramite Space Situational Awareness (SSA): reti di radar e telescopi catalogano oggetti, calcolano conjunction warnings; le responsabilità di manovra sono ancora normate volontariamente senza trattato vincolante','Con un semaforo spaziale','Non si gestisce ancora'],c:1,cat:'Diritto Spaziale'},
+/* SISTEMI SUPPORTO VITALE */
+{q:'Cosa succede alla CO₂ espirata dagli astronauti sulla ISS?',a:['Viene espulsa nello spazio','Il sistema CDRA (Carbon Dioxide Removal Assembly) usa letti di zeolite per adsorbire la CO₂; poi viene recuperata, scomposta e l\'ossigeno reintrodotto tramite il reattore di Sabatier','Viene assorbita dalle piante','Rimane nell\'aria senza problemi'],c:1,cat:'Supporto Vitale'},
+{q:'Come si produce ossigeno dall\'acqua sulla ISS?',a:['Con piante artificiali','L\'OGA (Oxygen Generation Assembly) usa l\'elettrolisi: corrente elettrica separa H₂O in H₂ (espulso o usato dal Sabatier) e O₂ respirabile','Con reazioni chimiche a freddo','Con filtri speciali'],c:1,cat:'Supporto Vitale'},
+{q:'Cos\'è il reattore di Sabatier e come funziona?',a:['Un tipo di motore ionico','Combina CO₂ recuperata dai sistemi di rimozione con H₂ dall\'elettrolisi per produrre acqua e metano; riduce il consumo di acqua dalla Terra','Un sistema di raffreddamento','Un generatore di energia'],c:1,cat:'Supporto Vitale'},
+{q:'Perché l\'aria deve essere forzata a circolare sulla ISS anche senza gravità?',a:['Solo per il comfort','Senza convezione (che richiede la gravità), l\'aria espirata (CO₂ umida e calda) rimane stagna attorno alla testa dell\'astronauta; i ventilatori forzano la circolazione evitando l\'asfissia','Per eliminare i cattivi odori','Per distribuire il calore'],c:1,cat:'Supporto Vitale'},
+{q:'Cos\'è la "chiusura del ciclo" (Loop Closure) del 100% per l\'acqua?',a:['Un sistema idraulico chiuso','Il riciclo totale di tutta l\'acqua: urina, sudore, vapore acqueo espirato vengono recuperati e purificati per tornare a essere acqua potabile; attualmente la ISS recupera circa l\'90%','Una valvola di sicurezza','Un sistema di backup'],c:1,cat:'Supporto Vitale'},
+/* ARCHITETTURA SPAZIALE */
+{q:'Perché le pareti della ISS sono piene di maniglie (handrail)?',a:['Per i test fisici degli astronauti','In microgravità non esiste un "giù"; le maniglie permettono di muoversi, stabilizzarsi e lavorare senza fluttuare involontariamente nello spazio ristretto','Per motivi estetici','Per agganciarsi durante le tempeste solari'],c:1,cat:'Architettura Spaziale'},
+{q:'Cos\'è un modulo abitativo "gonfiabile" (Expandable Habitat)?',a:['Una tenda spaziale temporanea','Una struttura che viene lanciata compressa (volume ridotto) e poi gonfiata in orbita o su un pianeta; offre più volume per la stessa massa lanciata e migliore protezione da radiazioni','Un sistema di emergenza','Un tipo di satellite'],c:1,cat:'Architettura Spaziale'},
+{q:'Come si protegge un habitat lunare dalle radiazioni usando i muri?',a:['Con schermatura in piombo','Muri spessi di regolite (almeno 2-3 m) assorbono le radiazioni cosmiche e solari; costruire sotto la superficie o nei lava tubes offre protezione naturale senza materiali aggiuntivi','Con campi magnetici artificiali','Con alluminio speciale'],c:1,cat:'Architettura Spaziale'},
+{q:'Cos\'è il "rifugio anti-tempesta solare" (Solar Storm Shelter) in un habitat?',a:['Un\'area di emergenza generale','Un locale protetto al centro dell\'habitat con pareti aggiuntive di acqua o polietilene ad alta densità, dove l\'equipaggio si rifugia durante eventi di particelle energetiche solari','Un bunker antiproiettile','Un\'uscita di emergenza'],c:1,cat:'Architettura Spaziale'},
+{q:'Come si progetta per la manutenibilità in una base lunare?',a:['Si costruisce per durare senza manutenzione','Ogni componente deve essere sostituibile da astronauti in tuta EVA o da robot; standardizzazione totale delle parti (design "lego-like"), accesso facilitato ai sistemi critici','Con pezzi di ricambio illimitati','Programmando rientri frequenti'],c:1,cat:'Architettura Spaziale'},
+/* ISRU */
+{q:'Come si estrae ossigeno dalla regolite lunare (ISRU)?',a:['Con reazioni chimiche standard','Riduzione ilotermica o elettrolisi dei silicati/ossidi lunari: ad esempio FeSiO₃ + H₂ → Fe + H₂O → O₂ + H₂; prodotto usato per carburante e aria, byproduct metallico per costruzioni','Con filtri dell\'aria','È impossibile estrarre ossigeno dalla roccia'],c:1,cat:'ISRU'},
+{q:'Perché l\'acqua è definita "il petrolio del sistema solare"?',a:['Per il suo sapore','Può essere divisa in H₂ e O₂ per creare propellente LH₂/LOX; rende autosufficienti basi e stazioni spaziali senza dipendere da Terra. La sua presenza determina il valore di una destinazione','Per la sua abbondanza','Per il suo peso'],c:1,cat:'ISRU'},
+{q:'Cos\'è la riduzione carbotermica della regolite?',a:['Un processo biologico','Reazione tra carbonio e ossidi metallici della regolite ad alta temperatura (>1500°C) per estrarre metalli e ossigeno; alternativa all\'idrolisi per sistemi ISRU senza H₂O','Un processo di pulizia','Un tipo di sinterizzazione'],c:1,cat:'ISRU'},
+{q:'Cos\'è la biomining (uso di batteri per estrarre metalli)?',a:['L\'estrazione di metalli con robot biologici','Microrganismi che metabolizzano minerali estraendo metalli tramite processi biochimici; funziona sulla Terra e in esperimenti ISS per concentrare metalli rari da regolite a basso costo energetico','Un\'estrazione chimica standard','Un metodo troppo lento per lo spazio'],c:1,cat:'ISRU'},
+{q:'Cos\'è la concentrazione solare per la fusione delle rocce?',a:['Un sistema di energia solare','Specchi o lenti che concentrano l\'energia solare per raggiungere temperature di fusione di silicati e metalli della regolite, senza necessità di combustibili; utile per sinterizzazione e colata','Un tipo di propulsione','Un metodo per produrre energia'],c:1,cat:'ISRU'},
+/* DIFESA PLANETARIA */
+{q:'Cos\'è la missione DART e cosa ha dimostrato?',a:['Una missione di campionamento','Double Asteroid Redirection Test: nel 2022 ha impattato intenzionalmente l\'asteroide Dimorphos cambiandone il periodo orbitale del 33 min (atteso ~10 min), dimostrando l\'efficacia dell\'impatto cinetico','Una missione di osservazione','Una missione di esplorazione'],c:1,cat:'Difesa Planetaria'},
+{q:'Cos\'è l\'Effetto Yarkovsky e come influisce sugli asteroidi pericolosi?',a:['Un effetto gravitazionale','La pressione asimmetrica della radiazione termica su un asteroide rotante causa una sottile ma continua spinta che accumula nel tempo, deviando significativamente l\'orbita su scala di decenni','Un tipo di impatto','Un effetto della Luna sugli asteroidi'],c:1,cat:'Difesa Planetaria'},
+{q:'Cos\'è la scala Torino per il rischio di impatto?',a:['Una scala di terremoti spaziali','Una scala da 0 a 10 che combina probabilità di impatto ed energia cinetica dell\'oggetto per comunicare al pubblico il rischio di un NEO in modo comprensibile','Una misura di distanza astronomica','Un sistema di allerta nazionale'],c:1,cat:'Difesa Planetaria'},
+{q:'Cos\'è un "trattore gravitazionale" per la difesa planetaria?',a:['Un rimorchio fisico','Una navicella che vola in formazione con l\'asteroide per anni, esercitando con la sua gravità una piccola ma continua attrazione che ne devia gradualmente l\'orbita senza contatto diretto','Un sistema di cavi','Una bomba nucleare'],c:1,cat:'Difesa Planetaria'},
+{q:'Cos\'è il "Keyhole" gravitazionale nella difesa planetaria?',a:['Un buco nello scudo termico','Una piccola regione dello spazio che se un asteroide la attraversa, la gravità terrestre deflette l\'orbita verso un futuro impatto con la Terra; evitare il keyhole è prioritario','Un metodo di osservazione','Un sistema di comunicazione'],c:1,cat:'Difesa Planetaria'},
+{q:'Cos\'è un asteroide "rubble pile" (mucchio di macerie) e perché complica la difesa?',a:['Un asteroide di roccia compatta','Un aggregato tenuto insieme solo dalla gravità senza resistenza strutturale; un impatto cinetico o esplosione lo disintegrerebbe in molti frammenti pericolosi invece di deviarlo','Un asteroide metallico','Un asteroide con acqua'],c:1,cat:'Difesa Planetaria'},
+/* DIVULGAZIONE */
+{q:'Come si risponde a chi dice che non siamo mai stati sulla Luna (teoria del complotto)?',a:['Non si risponde','Si usa l\'evidenza verificabile: retroriflettori lunari misurabili ancora oggi con laser, rocce lunari studiate in laboratori di tutto il mondo, osservazione indipendente (anche dall\'URSS)','Si ignora la domanda','Si cita solo la NASA'],c:1,cat:'Divulgazione Spaziale'},
+{q:'Cos\'è la "Citizen Science" applicata allo spazio?',a:['Scienza fatta da astronauti cittadini','Coinvolgimento del pubblico in vera ricerca scientifica tramite piattaforme online (es. Galaxy Zoo per classificare galassie, SETI@home per elaborare segnali); democratizza la scienza','Un gioco educativo','Un programma scolastico'],c:1,cat:'Divulgazione Spaziale'},
+{q:'Come si spiega l\'effetto panoramica (Overview Effect) comunicandolo al pubblico?',a:['Mostrando fotografie della Terra','Combinando testimonianze dirette degli astronauti, fotografie ad alta quota, realtà virtuale e storytelling emotivo per permettere al pubblico di avvicinarsi all\'esperienza trasformativa','Con equazioni fisiche','Con modelli 3D tecnici'],c:1,cat:'Divulgazione Spaziale'},
+{q:'Perché la fantascienza è uno strumento ambivalente per l\'educazione spaziale?',a:['È sempre positiva','Crea entusiasmo e interesse (positivo) ma spesso distorce fatti scientifici (FTL, suono nello spazio, gravità zero "magica"); richiede un lavoro di correzione critica','È sempre negativa','Non influisce sull\'educazione'],c:1,cat:'Divulgazione Spaziale'},
+/* STORIA SPAZIALE */
+{q:'Chi è stato Yuri Gagarin e qual è la sua importanza storica?',a:['Il primo uomo sulla Luna','Il cosmonauta sovietico che il 12 aprile 1961 compì il primo volo umano in orbita (108 minuti, Vostok 1); simbolo della supremazia sovietica nella Space Race e icona dell\'esplorazione umana','Il progettista dell\'R-7','Il primo astronauta americano'],c:1,cat:'Storia Spaziale'},
+{q:'Perché la missione Apollo 13 è famosa anche se non è atterrata sulla Luna?',a:['Per la velocità record','Per il salvataggio: dopo l\'esplosione del serbatoio O₂ a 330.000 km dalla Terra, la NASA e l\'equipaggio risolsero creativamente ogni problema usando il LEM come scialuppa, riportando tutti a casa sani','Per la trasmissione TV','Per la durata del viaggio'],c:1,cat:'Storia Spaziale'},
+{q:'Chi erano le "Computer umani" della NASA (Hidden Figures)?',a:['I programatori dei computer IBM','Matematici afroamericane (come Katherine Johnson, Dorothy Vaughan, Mary Jackson) che calcolavano a mano traiettorie e verificavano i computer; fondamentali per Mercury e Apollo','I tecnici dell\'Apollo Guidance Computer','Le astronaute degli anni \'60'],c:1,cat:'Storia Spaziale'},
+{q:'Cos\'è il "Golden Record" delle sonde Voyager?',a:['Un premio scientifico','Un disco d\'oro con suoni, musiche, immagini e messaggi della civiltà terrestre, allegato alle sonde Voyager come messaggio per eventuali civiltà extraterrestri che le trovassero','Un sistema di navigazione','Una memoria di backup'],c:1,cat:'Storia Spaziale'},
+{q:'Cos\'è il Cosmodromo di Bajkonur e perché è storico?',a:['Il centro di controllo della NASA','Il più antico cosmodromo ancora in uso, in Kazakhstan; da qui fu lanciato Sputnik (1957), Gagarin (1961) e ancora oggi i Soyuz con gli astronauti verso la ISS','Il centro di lancio europeo','La base degli shuttle americani'],c:1,cat:'Storia Spaziale'},
+{q:'Cos\'è il "sito Tranquility Base" sulla Luna dal punto di vista storico-legale?',a:['Solo un nome geografico','Il sito di atterraggio dell\'Apollo 11; dibattito aperto su come proteggerlo come patrimonio dell\'umanità, visto che il Trattato del 1967 non permette rivendicazioni territoriali ma i siti storici rischiano di essere calpestati da future missioni','Una base militare americana','Un sito di estrazione mineraria'],c:1,cat:'Storia Spaziale'},
+/* BONUS - TUTTE LE CATEGORIE */
+{q:'Quale pianeta del Sistema Solare ha più lune?',a:['Giove','Saturno (146 lune confermate nel 2023)','Urano','Nettuno'],c:1,cat:'Astronomia Generale'},
+{q:'Vero o falso: Nello spazio il suono non può viaggiare.',a:['Falso, viaggia più velocemente','Vero, il suono è un\'onda meccanica che richiede un mezzo materiale per propagarsi; nel vuoto non c\'è mezzo','Falso, viaggia come la luce','Vero, ma solo vicino ai pianeti'],c:1,cat:'Fisica'},
+{q:'Quale pianeta è più caldo: Mercurio o Venere?',a:['Mercurio, è più vicino al Sole','Venere (465°C media) è più caldo di Mercurio (430°C di giorno), grazie all\'effetto serra estremo della sua densa atmosfera di CO₂','Sono uguali','Dipende dalla stagione'],c:1,cat:'Astronomia Generale'},
+{q:'Di che colore è il tramonto su Marte?',a:['Rosso come sulla Terra','Blu, perché le particelle di polvere marziana diffondono preferenzialmente le lunghezze d\'onda blu vicino al Sole, mentre il cielo è rossastro','Arancione','Bianco'],c:1,cat:'Astronomia Generale'},
+{q:'Cos\'è la "Sindrome di Kessler"?',a:['Una malattia degli astronauti','Il collasso a cascata: detriti spaziali creano nuovi detriti in collisione, rendendo l\'orbita inutilizzabile; il rischio aumenta con il numero di oggetti in orbita','Un effetto della microgravità','Un errore di calcolo orbitale'],c:1,cat:'Sicurezza Orbitale'},
+{q:'Quante volte al giorno gli astronauti sulla ISS vedono sorgere il sole?',a:['1 volta come sulla Terra','16 volte: la ISS orbita la Terra ogni 90 minuti, quindi in 24 ore l\'equipaggio vede 16 albe e 16 tramonti','8 volte','24 volte'],c:1,cat:'ISS'},
+{q:'Cos\'è il "Punto di Lagrange L2" e dove si trova il James Webb?',a:['Tra Terra e Luna','A 1.5 milioni di km dalla Terra nella direzione opposta al Sole: un punto di equilibrio gravitazionale stabile dove il JWST è in orbita di alone (halo orbit)','Vicino a Giove','Nell\'orbita di Saturno'],c:1,cat:'Astronomia Generale'},
+{q:'Qual è la densità di una stella di neutroni (quanto pesa un cucchiaino)?',a:['Come l\'oro','~100 milioni di tonnellate: la densità è tale che la materia è compressa a livello subatomico, con protoni ed elettroni fusi in neutroni','Come il piombo','Come l\'uranio'],c:1,cat:'Astrofisica'},
+{q:'Cos\'è il "Grande Rimbalzo" (Big Bounce)?',a:['Il rimbalzo dei razzi al decollo','Una teoria cosmologica alternativa al Big Bang: l\'universo si espande e si contrae ciclicamente, il nostro Big Bang fu il "rimbalzo" da un universo collassato precedente','Un fenomeno orbitale','Il rimbalzo dei meteoriti'],c:1,cat:'Cosmologia'},
+{q:'Cos\'è l\'inflazione cosmica?',a:['L\'inflazione economica dello spazio','Una fase di espansione esponenziale dell\'universo nei primi 10⁻³² secondi dopo il Big Bang; spiega l\'omogeneità del CMB e la piattezza dell\'universo osservato','La velocità di espansione attuale','La crescita delle galassie'],c:1,cat:'Cosmologia'},
+{q:'Se viaggiassi alla velocità della luce, quanto tempo "soggettivo" impiegheresti per attraversare la Via Lattea?',a:['100.000 anni','Zero secondi: per la dilatazione temporale relativistica, il tempo proprio si azzera a c; la Via Lattea verrebbe attraversata in un istante soggettivo','1 secondo','10 anni'],c:1,cat:'Fisica Relativistica'},
+];
+
+/* ===== BADGES ===== */
+const BADGES=[
+{id:'first',emoji:'🚀',name:'Prima Missione',desc:'Completa il primo quiz'},
+{id:'perfect',emoji:'⭐',name:'Missione Perfetta',desc:'100% su un quiz'},
+{id:'streak5',emoji:'🔥',name:'Streak ×5',desc:'5 risposte corrette di fila'},
+{id:'streak10',emoji:'💥',name:'Streak ×10',desc:'10 risposte di fila'},
+{id:'three_c',emoji:'🌍',name:'Esploratore',desc:'Completa 3 carriere diverse'},
+{id:'five_c',emoji:'🌌',name:'Comandante',desc:'Completa 5 carriere diverse'},
+{id:'all_c',emoji:'🏆',name:'Grand Master',desc:'Completa tutte le 20 carriere'},
+{id:'xp1k',emoji:'⚡',name:'1.000 XP',desc:'Raggiungi 1000 XP'},
+{id:'xp5k',emoji:'🌠',name:'5.000 XP',desc:'Raggiungi 5000 XP'},
+{id:'above80',emoji:'🎯',name:'Expert',desc:'Supera l\'80% in un quiz'},
+{id:'above90',emoji:'💎',name:'Elite',desc:'Supera il 90% in un quiz'},
+{id:'five_q',emoji:'📋',name:'Veterano',desc:'Completa 5 quiz'},
+{id:'ten_q',emoji:'🎖️',name:'Ufficiale',desc:'Completa 10 quiz'},
+{id:'comeback',emoji:'🔄',name:'Comeback',desc:'Riprova la stessa carriera'},
+{id:'night',emoji:'🦉',name:'Notturno',desc:'Gioca tra le 22:00 e le 6:00'},
+{id:'under50',emoji:'💪',name:'Non Mollare',desc:'Finisci un quiz sotto il 50%'},
+{id:'century',emoji:'💯',name:'Centenario',desc:'Rispondi a 100 domande totali'},
+{id:'aero_b',emoji:'✈️',name:'Ingegnere Aerospaziale',desc:'Completa la carriera Aerospaziale'},
+{id:'gnc_b',emoji:'🧭',name:'GNC Master',desc:'Completa la carriera GNC'},
+{id:'med_b',emoji:'🩺',name:'Flight Surgeon',desc:'Completa Medico Spaziale'},
+{id:'astro_b',emoji:'🌌',name:'Astrofisico',desc:'Completa la carriera Astrofisico'},
+{id:'bio_b',emoji:'🧬',name:'Astrobiologo',desc:'Completa la carriera Astrobiologo'},
+{id:'def_b',emoji:'☄️',name:'Planetary Defender',desc:'Completa Difesa Planetaria'},
+{id:'hist_b',emoji:'📜',name:'Storico Spaziale',desc:'Completa la carriera Storia'},
+];
+
+const LEVELS=[
+{min:0,name:'Trainee',color:'var(--m)'},
+{min:500,name:'Cadet',color:'#60a5fa'},
+{min:1200,name:'Specialist',color:'#34d399'},
+{min:2500,name:'Flight Engineer',color:'#f59e0b'},
+{min:5000,name:'Mission Pilot',color:'#f97316'},
+{min:10000,name:'Commander',color:'#f87171'},
+{min:20000,name:'Grand Marshal',color:'#a78bfa'},
+];
+
+function getLvl(xp){let l=LEVELS[0],idx=0;for(let i=LEVELS.length-1;i>=0;i--){if(xp>=LEVELS[i].min){l=LEVELS[i];idx=i;break;}}const nx=LEVELS[idx+1]||null;return{idx:idx+1,name:l.name,color:l.color,next:nx,prev:l.min};}
+
+const MN=['','Gen','Feb','Mar','Apr','Mag','Giu','Lug','Ago','Set','Ott','Nov','Dic'];
+const LETTERS=['A','B','C','D'];
+
+/* ===== STATE ===== */
+let ST={xp:0,done:0,history:[],badges:{},career:null,quiz:{qs:[],idx:0,correct:0,streak:0,maxStreak:0}};
+let lastCareer=null;
+
+/* ===== STARS ===== */
+(function(){const c=document.getElementById('cvs'),ctx=c.getContext('2d');let stars=[];function resize(){c.width=innerWidth;c.height=innerHeight;}resize();window.addEventListener('resize',resize);for(let i=0;i<280;i++)stars.push({x:Math.random(),y:Math.random(),r:Math.random()*1.2,a:Math.random()*.7+.1,v:Math.random()*.12+.04});(function anim(){ctx.clearRect(0,0,c.width,c.height);stars.forEach(s=>{ctx.fillStyle=`rgba(255,255,255,${s.a})`;ctx.beginPath();ctx.arc(s.x*c.width,s.y*c.height,s.r,0,Math.PI*2);ctx.fill();s.y+=s.v/c.height;if(s.y>1)s.y=0;});requestAnimationFrame(anim);})();})();
+
+/* ===== VIEWS ===== */
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');if(id==='careers')renderCareers();if(id==='profile')renderProfile();}
+
+/* ===== CAREERS ===== */
+function renderCareers(){
+  const g=document.getElementById('cgrid');g.innerHTML='';
+  CAREERS.forEach(c=>{
+    const best=ST.history.filter(h=>h.cid===c.id);
+    const bs=best.length?Math.max(...best.map(h=>h.pct)):null;
+    const d=document.createElement('div');d.className='cc';
+    d.innerHTML=`<div class="cci" style="background:${c.color}22">${c.icon}</div>
+<div><div class="ccat">${c.cat}</div><div class="ccn">${c.name}</div></div>
+<div class="ccd">${c.desc}</div>
+<div class="ccf"><span class="ccq">40 domande</span>${bs!==null?`<span class="ccb">Best: ${bs}%</span>`:''}<div class="cca">›</div></div>`;
+    d.addEventListener('click',()=>startQuiz(c));g.appendChild(d);
+  });
+}
+
+/* ===== QUIZ ===== */
+function startQuiz(career){
+  ST.career=career;lastCareer=career;
+  const shuffled=[...Q].sort(()=>Math.random()-.5);
+  ST.quiz={qs:shuffled.slice(0,40),idx:0,correct:0,streak:0,maxStreak:0};
+  document.getElementById('qic').textContent=career.icon;
+  document.getElementById('qic').style.background=career.color+'22';
+  document.getElementById('qn').textContent=career.name;
+  updateQHead();renderQ();show('quiz');
+}
+function updateQHead(){
+  const q=ST.quiz,pct=q.idx===0?0:Math.round(q.correct/q.idx*100);
+  document.getElementById('qc').textContent=`Domanda ${q.idx+1}/40`;
+  document.getElementById('qcor').textContent=q.correct;
+  document.getElementById('qstr').textContent=`🔥${q.streak}`;
+  document.getElementById('qpct').textContent=`${pct}%`;
+  document.getElementById('qpb').style.width=`${(q.idx/40)*100}%`;
+}
+function renderQ(){
+  const q=ST.quiz.qs[ST.quiz.idx];
+  document.getElementById('qcat').textContent=q.cat;
+  document.getElementById('qt2').textContent=q.q;
+  document.getElementById('qfb').className='fb';
+  document.getElementById('qfb').textContent='';
+  const o=document.getElementById('qo');o.innerHTML='';
+  q.a.forEach((opt,i)=>{
+    const b=document.createElement('button');b.className='ob';
+    b.innerHTML=`<span class="ol">${LETTERS[i]}</span>${opt}`;
+    b.addEventListener('click',()=>selectOpt(i,b));o.appendChild(b);
+  });
+}
+function selectOpt(idx,btn){
+  const q=ST.quiz.qs[ST.quiz.idx];
+  document.querySelectorAll('.ob').forEach(b=>b.disabled=true);
+  const ok=idx===q.c;
+  if(ok){btn.classList.add('correct');ST.quiz.correct++;ST.quiz.streak++;if(ST.quiz.streak>ST.quiz.maxStreak)ST.quiz.maxStreak=ST.quiz.streak;if(ST.quiz.streak>=5)showStreak(ST.quiz.streak);showFb(true,q.a[q.c]);}
+  else{btn.classList.add('wrong');document.querySelectorAll('.ob')[q.c].classList.add('correct');ST.quiz.streak=0;showFb(false,q.a[q.c]);}
+  updateQHead();
+  setTimeout(()=>{ST.quiz.idx++;if(ST.quiz.idx<40){renderQ();}else{endQuiz();}updateQHead();},ok?950:1350);
+}
+function showFb(ok,ans){
+  const fb=document.getElementById('qfb');
+  fb.className='fb '+(ok?'cfb':'wfb')+' show';
+  fb.textContent=ok?'✓ Corretto!':'✗ Risposta: '+ans;
+}
+function showStreak(n){
+  const t=document.getElementById('stk');t.textContent=`🔥 STREAK ×${n}!`;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000);
+}
+
+/* ===== END QUIZ ===== */
+function endQuiz(){
+  const pct=Math.round(ST.quiz.correct/40*100);
+  const xp=ST.quiz.correct*25+(ST.quiz.maxStreak>=5?100:0)+(pct===100?300:0);
+  ST.xp+=xp;ST.done++;
+  ST.history.unshift({cid:ST.career.id,cname:ST.career.name,pct,correct:ST.quiz.correct,xp,date:new Date().toLocaleDateString('it-IT')});
+  const nb=checkBadges(pct);
+  const lv=getLvl(ST.xp);
+  document.getElementById('nxp').textContent=ST.xp.toLocaleString();
+  document.getElementById('nlv').textContent=`LVL ${lv.idx}`;
+  const icon=pct>=90?'🏆':pct>=70?'🎯':pct>=50?'📋':'💪';
+  document.getElementById('ri').textContent=icon;
+  document.getElementById('rtit').textContent=pct>=90?'ECCELLENTE':pct>=70?'IDONEO':pct>=50?'SUFFICIENTE':'DA RIVEDERE';
+  document.getElementById('rcar').textContent=ST.career.name;
+  document.getElementById('rpct').textContent=pct+'%';
+  document.getElementById('rcor').textContent=`${ST.quiz.correct}/40`;
+  document.getElementById('rxp').textContent=`+${xp}`;
+  const vs=['Non idoneo. Riprova dopo aver studiato i fondamentali.','Sufficiente. Buona base, ma ci sono lacune da colmare.','Idoneo. Competenza tecnica adeguata per il ruolo.','Ottimo. Pronto per missioni di media complessità.','Eccellente! Idoneità di Grado A. Pronto per il comando.'];
+  document.getElementById('rv').textContent=vs[pct<50?0:pct<60?1:pct<70?2:pct<90?3:4];
+  const rnb=document.getElementById('rnb'),rbl=document.getElementById('rbl');rbl.innerHTML='';
+  if(nb.length){rnb.style.display='flex';nb.forEach(b=>{const s=document.createElement('div');s.className='eb';s.textContent=`${b.emoji} ${b.name}`;rbl.appendChild(s);});}
+  else{rnb.style.display='none';}
+  show('results');
+}
+function retryQuiz(){ST.badges['comeback']=true;startQuiz(lastCareer);}
+
+/* ===== BADGES ===== */
+function checkBadges(pct){
+  const nb=[];
+  const add=(id)=>{if(!ST.badges[id]){ST.badges[id]=true;const d=BADGES.find(b=>b.id===id);if(d)nb.push(d);}};
+  if(ST.done>=1)add('first');if(pct===100)add('perfect');if(ST.quiz.maxStreak>=5)add('streak5');if(ST.quiz.maxStreak>=10)add('streak10');
+  const uc=new Set(ST.history.map(h=>h.cid)).size;
+  if(uc>=3)add('three_c');if(uc>=5)add('five_c');if(uc>=20)add('all_c');
+  if(ST.xp>=1000)add('xp1k');if(ST.xp>=5000)add('xp5k');
+  if(pct>=80)add('above80');if(pct>=90)add('above90');
+  if(ST.done>=5)add('five_q');if(ST.done>=10)add('ten_q');
+  if(pct<50)add('under50');
+  const h=new Date().getHours();if(h>=22||h<6)add('night');
+  const tq=ST.history.reduce((s)=>s+40,0);if(tq>=100)add('century');
+  const map={aero:'aero_b',gnc:'gnc_b',med:'med_b',astfis:'astro_b',astbio:'bio_b',def:'def_b',hist:'hist_b'};
+  if(map[ST.career.id])add(map[ST.career.id]);
+  return nb;
+}
+
+/* ===== PROFILE ===== */
+function renderProfile(){
+  const lv=getLvl(ST.xp);
+  document.getElementById('plv').textContent=`LIVELLO ${lv.idx} — ${lv.name}`;
+  document.getElementById('plv').style.color=lv.color;
+  document.getElementById('pxp').textContent=ST.xp.toLocaleString();
+  document.getElementById('pxpt').textContent=ST.xp.toLocaleString();
+  document.getElementById('pdone').textContent=ST.done;
+  const nx=lv.next?lv.next.min:ST.xp;
+  document.getElementById('pxpn').textContent=nx.toLocaleString();
+  const pct=lv.next?Math.min(100,(ST.xp-lv.prev)/(nx-lv.prev)*100):100;
+  document.getElementById('pxpb').style.width=pct+'%';
+  const tb=document.getElementById('htb');
+  if(!ST.history.length){tb.innerHTML='<tr><td colspan="4" style="color:var(--m);font-size:.76rem;padding:14px 0;">Nessuna sessione. Inizia una certificazione!</td></tr>';}
+  else{tb.innerHTML=ST.history.slice(0,20).map(h=>{const cl=h.pct>=70?'sg':h.pct>=50?'sa':'sr2';return`<tr><td>${h.cname}</td><td class="${cl}">${h.pct}%</td><td style="color:var(--c5);font-family:'DM Mono',monospace;font-size:.62rem;">+${h.xp}</td><td>${h.date}</td></tr>`;}).join('');}
+  const bg=document.getElementById('bgrd');bg.innerHTML='';
+  BADGES.forEach(b=>{const e=!!ST.badges[b.id];const d=document.createElement('div');d.className='bi'+(e?' ei':'');d.innerHTML=`<div class="bem" style="opacity:${e?1:.22}">${b.emoji}</div><div class="bn">${b.name}</div><div class="bd">${b.desc}</div>`;bg.appendChild(d);});
+}
+</script>
+</body>
+</html>
